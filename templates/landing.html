@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solana Long-Tail Watch Agent</title>
+  <style>
+    /* Theme "Terminal editorial, light paper" (§2.3 — same tokens as the memo) */
+    :root {
+      --paper: #fafaf7; --card: #ffffff; --ink: #17150f; --muted: #6b675c;
+      --line: #e3e0d6; --accent: #14f195; --accent-dark: #0d9e6a;
+      --solana-purple: #9945ff; --pass: #15803d; --caution: #b45309;
+      --block: #b91c1c; --warn-bg: #fef3c7; --block-bg: #fee2e2;
+      --pass-bg: #dcfce7; --unknown: #6b675c;
+      --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: var(--font-body); background: var(--paper); color: var(--ink);
+      margin: 0; font-size: 15px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px; }
+    h1 { font-size: 28px; line-height: 1.2; margin: 0 0 0.5rem; }
+    h2 { font-size: 18px; line-height: 1.3; border-left: 3px solid var(--accent-dark);
+      padding-left: 0.6rem; margin: 2.5rem 0 0.75rem; }
+    a { color: var(--accent-dark); }
+    code, .mono { font-family: var(--font-mono); word-break: break-all; }
+    .small { font-size: 12px; line-height: 1.5; }
+    .muted { color: var(--muted); }
+    .num { text-align: right; }
+
+    /* Hero card + gauge + KPI strip (shared with the memo page) */
+    .hero-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+      padding: 16px; box-shadow: 0 1px 6px rgba(23, 21, 15, 0.08); }
+    .hero-card.hero-block { border-left: 4px solid var(--block); }
+    .hero-grid { display: grid; grid-template-columns: 340px 1fr; gap: 16px; align-items: start; }
+    .hero-gauge { text-align: center; }
+    .gauge-formula { font-size: 12px; color: var(--muted); margin: 0.4rem 0 0.2rem; }
+    .gauge-link { font-size: 12px; margin: 0; }
+    .hero-id .symbol { color: var(--muted); font-weight: 400; }
+    .mint-line { font-size: 13px; }
+    .verdict-sentence { font-size: 15px; }
+    .attest-line, .gaps-line, .hero-link { font-size: 12px; color: var(--muted); }
+    .pill { display: inline-block; text-transform: uppercase; font-size: 13px; font-weight: 700;
+      letter-spacing: 0.08em; padding: 0.25rem 0.7rem; border-radius: 999px; border: 1px solid; }
+    .verdict-PASS { background: var(--pass-bg); color: var(--pass); border-color: var(--pass); }
+    .verdict-CAUTION { background: var(--warn-bg); color: var(--caution); border-color: var(--caution); }
+    .verdict-BLOCK { background: var(--block-bg); color: var(--block); border-color: var(--block); }
+    .kpi-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 16px; }
+    .kpi { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--card); }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .kpi-value { font-family: var(--font-mono); font-size: 20px; margin: 0.15rem 0; overflow-wrap: anywhere; }
+    .kpi-unit { font-size: 12px; color: var(--muted); }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .up { color: var(--pass); } .down { color: var(--block); }
+
+    /* Block 1 — dark hero band (the only dark block) */
+    .dark-hero { background: #17150f; color: #fafaf7; }
+    .dark-hero .wrap { display: grid; grid-template-columns: 1fr 260px; gap: 24px; align-items: center; }
+    .dark-hero h1 { color: #fafaf7; }
+    .dark-hero p { color: #d8d4c8; }
+    .dark-hero a { color: var(--accent); }
+    .dark-hero .pill { background: transparent; }
+    .dark-hero .verdict-PASS { color: #4ade80; border-color: #4ade80; }
+    .dark-hero .verdict-CAUTION { color: #fbbf24; border-color: #fbbf24; }
+    .dark-hero .verdict-BLOCK { color: #f87171; border-color: #f87171; }
+    .dark-hero pre { background: #23211a; border: 1px solid #3a382e; border-radius: 8px;
+      padding: 12px 14px; overflow-x: auto; font-size: 13.5px; color: #fafaf7; }
+    .dark-hero pre code { color: #fafaf7; }
+    .hero-gauge-dark { text-align: center; }
+    .hero-gauge-dark svg text { fill: #fafaf7; }
+
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+    th, td { border: 1px solid var(--line); padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
+    th { background: var(--paper); }
+    .card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: var(--card); }
+    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .callout { border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: 0.75rem 0; }
+    .callout-warn { background: var(--warn-bg); border-color: var(--caution); }
+    pre.run { background: var(--ink); color: #fafaf7; border-radius: 8px; padding: 14px 16px;
+      overflow-x: auto; font-size: 13.5px; }
+    pre.run code { color: #fafaf7; }
+    .loop-box { border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+    footer { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1rem;
+      font-size: 12px; color: var(--muted); }
+
+    @media (max-width: 900px) { .kpi-strip { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 640px) {
+      .wrap { padding: 16px; }
+      .dark-hero .wrap, .hero-grid, .duo { grid-template-columns: 1fr; }
+      .hero-gauge-dark { order: -1; }
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media print {
+      body { background: #fff; }
+      .dark-hero { background: #fff; color: var(--ink); }
+      .dark-hero h1, .dark-hero p { color: var(--ink); }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Block 1 — dark hero band -->
+  <header class="dark-hero">
+    <div class="wrap">
+      <div>
+        <h1>Solana Long-Tail Watch Agent</h1>
+        <p>It watches new Solana pools while you sleep — and writes you the brief.</p>
+        <p>
+          {% if latest_brief %}
+          <span class="pill verdict-PASS">PASS {{ latest_brief.verdict_counts.PASS }}</span>
+          <span class="pill verdict-CAUTION">CAUTION {{ latest_brief.verdict_counts.CAUTION }}</span>
+          <span class="pill verdict-BLOCK">BLOCK {{ latest_brief.verdict_counts.BLOCK }}</span>
+          <span class="small"> — latest brief {{ latest_brief.date }}</span>
+          {% else %}
+          <span class="pill verdict-CAUTION">first brief 11 Dec</span>
+          {% endif %}
+        </p>
+        <pre><code>$ agent memo --demo</code></pre>
+        <p><a href="#demo-memo">Read a real memo ↓</a> &nbsp;·&nbsp; <a href="https://github.com/pikyoe/solana-longtail-watch-agent">GitHub →</a></p>
+      </div>
+      <div class="hero-gauge-dark">
+        {% set hm = demo_memo %}{% set hg = demo_gauge %}
+        <svg width="220" height="132" viewBox="0 0 200 120" role="img"
+             aria-label="Demo memo risk score {{ hg.score }} out of 100, verdict {{ demo_memo.verdict }}">
+          <path d="M 20,105 A 80,80 0 0 1 180,105" fill="none" stroke="#3a382e" stroke-width="14" stroke-linecap="round"/>
+          {% if not hg.unknown %}
+          <path d="M 20,105 A 80,80 0 0 1 180,105" fill="none" stroke="{{ hg.color }}" stroke-width="14" stroke-linecap="round" stroke-dasharray="{{ hg.dash }} {{ hg.arc_len }}"/>
+          {% endif %}
+          <text x="100" y="86" font-size="34" font-weight="700" text-anchor="middle" font-family="var(--font-mono)">{{ hg.score if hg.score is not none else "?" }}</text>
+          <text x="100" y="100" font-size="13" fill="#d8d4c8" text-anchor="middle" font-family="var(--font-mono)">/100 · {{ demo_memo.verdict }}</text>
+        </svg>
+        <p class="small">Demo memo: {{ demo_memo.name }} ({{ demo_memo.symbol }}), {{ demo_memo.verdict }} {{ demo_gauge.score }}/100</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Block 2 — the loop -->
+    <section>
+      <h2>The loop</h2>
+      <svg class="loop-box" viewBox="0 0 1000 170" width="100%" role="img" aria-label="Discover, diligence, watch, alert loop">
+        <g font-family="system-ui, sans-serif">
+          <rect x="20" y="20" width="205" height="110" rx="10" fill="#ffffff" stroke="#e3e0d6"/>
+          <text x="122" y="52" font-size="16" font-weight="700" text-anchor="middle" fill="#17150f">Discover</text>
+          <text x="122" y="76" font-size="12" text-anchor="middle" fill="#6b675c">megafilter screens</text>
+          <text x="122" y="94" font-size="12" text-anchor="middle" fill="#6b675c">new Solana pools</text>
+          <text x="122" y="116" font-size="11" text-anchor="middle" fill="#0d9e6a" font-family="ui-monospace, monospace">briefs/2026-12-11.md</text>
+          <rect x="270" y="20" width="205" height="110" rx="10" fill="#ffffff" stroke="#e3e0d6"/>
+          <text x="372" y="52" font-size="16" font-weight="700" text-anchor="middle" fill="#17150f">Diligence</text>
+          <text x="372" y="76" font-size="12" text-anchor="middle" fill="#6b675c">citable memo per pool</text>
+          <text x="372" y="94" font-size="12" text-anchor="middle" fill="#6b675c">that passes screening</text>
+          <text x="372" y="116" font-size="11" text-anchor="middle" fill="#0d9e6a" font-family="ui-monospace, monospace">memos/&lt;mint&gt;/…</text>
+          <rect x="520" y="20" width="205" height="110" rx="10" fill="#ffffff" stroke="#e3e0d6"/>
+          <text x="622" y="52" font-size="16" font-weight="700" text-anchor="middle" fill="#17150f">Watch</text>
+          <text x="622" y="76" font-size="12" text-anchor="middle" fill="#6b675c">re-checks flagged tokens</text>
+          <text x="622" y="94" font-size="12" text-anchor="middle" fill="#6b675c">every 6 hours</text>
+          <text x="622" y="116" font-size="11" text-anchor="middle" fill="#0d9e6a" font-family="ui-monospace, monospace">watch state</text>
+          <rect x="770" y="20" width="205" height="110" rx="10" fill="#ffffff" stroke="#e3e0d6"/>
+          <text x="872" y="52" font-size="16" font-weight="700" text-anchor="middle" fill="#17150f">Alert</text>
+          <text x="872" y="76" font-size="12" text-anchor="middle" fill="#6b675c">score, authority, holder</text>
+          <text x="872" y="94" font-size="12" text-anchor="middle" fill="#6b675c">or liquidity moves</text>
+          <text x="872" y="116" font-size="11" text-anchor="middle" fill="#0d9e6a" font-family="ui-monospace, monospace">alert log</text>
+          <text x="247" y="80" font-size="22" fill="#9945ff" text-anchor="middle">→</text>
+          <text x="497" y="80" font-size="22" fill="#9945ff" text-anchor="middle">→</text>
+          <text x="747" y="80" font-size="22" fill="#9945ff" text-anchor="middle">→</text>
+          <text x="500" y="155" font-size="13" text-anchor="middle" fill="#6b675c">Yan's agent answers when asked. This one runs on a schedule — the briefs below are the proof.</text>
+        </g>
+      </svg>
+    </section>
+
+    <!-- Block 3 — track record -->
+    <section id="track-record">
+      <h2>Track record — day {{ briefs | length }} of the seed run</h2>
+      <p class="small muted">Dry-run scout briefs so far — real scout runs, labelled as such. Seeded runs start the evening of 11 Dec, so this table grows into the 13–14 Dec demo.</p>
+      {% if briefs %}
+      <p><strong>{{ totals.screened }} pools screened · {{ totals.flagged }} flagged · {{ totals.rejected }} rejected — every rejection names its rule and its number.</strong></p>
+      <div class="table-wrap">
+      <table>
+        <tr><th>Date</th><th class="num">Pools screened</th><th>Flagged (PASS / CAUTION / BLOCK)</th><th>Screened out (top reason)</th><th>Alert fired?</th></tr>
+        {% for b in briefs %}
+        <tr>
+          <td><a href="/briefs/{{ b.date }}">{{ b.date }}</a></td>
+          <td class="num">{{ b.screened_total }}</td>
+          <td>{{ b.flagged_count }} ({{ b.verdict_counts.PASS }} / {{ b.verdict_counts.CAUTION }} / {{ b.verdict_counts.BLOCK }})</td>
+          <td>{{ b.screened_out_count }}{% if b.top_reason %} — {{ b.top_reason }}{% endif %}</td>
+          <td>{% if b.alert_fired %}Yes — see brief{% else %}No{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </table>
+      </div>
+      {% else %}
+      <p>No briefs yet — the first seeded run is the evening of 11 Dec.</p>
+      {% endif %}
+      {% if overnight_alert %}
+      <div class="callout callout-warn">
+        <h3>Overnight alert</h3>
+        <p>{{ overnight_alert.token }} — {{ overnight_alert.detail }} ({{ overnight_alert.old }} → {{ overnight_alert.new }}). <a href="{{ overnight_alert.memo_link }}">Updated memo →</a></p>
+      </div>
+      {% endif %}
+    </section>
+
+    <!-- Block 4 — a real memo, embedded -->
+    <section id="demo-memo">
+      <h2>A real memo, not a mockup</h2>
+      {% set hero_memo = demo_memo %}{% set hero_gauge = demo_gauge %}{% set hero_compact = true %}{% set hero_link = "/demo" %}{% set gauge_width = 200 %}
+      {% include "partials/memo_hero.html" %}
+      <p class="small muted">This is the real demo memo (BONK, built 2026-12-09 from live data). No mockups on this page.</p>
+    </section>
+
+    <!-- Block 5 — how it works / what it refuses -->
+    <section>
+      <h2>How it works — and what it refuses</h2>
+      <div class="duo">
+        <div class="card">
+          <h3>How CoinGecko API is used</h3>
+          <div class="table-wrap">
+          <table>
+            <tr><th>Capability</th><th>Endpoint</th><th>Role</th></tr>
+            <tr><td>New-pool discovery</td><td><code>GET /onchain/pools/megafilter</code></td><td>scout screening</td></tr>
+            <tr><td>Token info + GT score</td><td><code>GET /onchain/networks/solana/tokens/{mint}/info</code></td><td>identity, authorities, holders</td></tr>
+            <tr><td>Price, FDV, reserve, pools</td><td><code>GET /onchain/networks/solana/tokens/{mint}</code></td><td>§2 figures</td></tr>
+            <tr><td>Daily OHLCV</td><td><code>GET …/tokens/{mint}/ohlcv/day</code></td><td>volatility, drawdown, chart</td></tr>
+            <tr><td>Top holders</td><td><code>GET …/tokens/{mint}/top_holders</code></td><td>§4 concentration</td></tr>
+            <tr><td>Trades</td><td><code>GET …/tokens/{mint}/trades</code></td><td>wash footnote (§5)</td></tr>
+            <tr><td>SOL price</td><td><code>GET /simple/price</code></td><td>Jupiter quote sizing</td></tr>
+            <tr><td>Pool search</td><td><code>GET /onchain/search/pools</code></td><td>ticker → mint resolution</td></tr>
+          </table>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <h3>How Solana is used</h3>
+            <ul>
+              <li><strong>RPC cross-check</strong> — <code>getAccountInfo</code> verifies mint/freeze authority and SPL vs Token-2022 against CoinGecko's answer.</li>
+              <li><strong>Jupiter gate</strong> — buy AND sell quotes at $100 / $500 / $2,000; the buy-vs-sell asymmetry is the Exit Trap test.</li>
+              <li><strong>Agent-signed attestation</strong> — the agent notarizes each memo's SHA-256 with its own keypair via SPL Memo (dry-run until the keypair is funded; never a fake tx).</li>
+            </ul>
+          </div>
+          <div class="card" style="margin-top: 16px;">
+            <h3>What it refuses</h3>
+            <ul>
+              <li><strong>Exit Trap</strong> — a token you cannot sell is capped at CAUTION, or BLOCK, whatever its score.</li>
+              <li><strong>BLOCK bands</strong> — score &lt; 45 is a BLOCK, no exceptions for a good story.</li>
+              <li><strong>Screened-out pools</strong> — below the liquidity, volume, GT-score, or age floors, the scout writes the reason and the number instead of a memo.</li>
+              <li><strong>Unknowns stay unknown</strong> — a missing figure is printed as unknown with its reason, never invented.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Block 6 — run it -->
+    <section>
+      <h2>Run it</h2>
+      <pre class="run"><code>git clone https://github.com/pikyoe/solana-longtail-watch-agent.git
+cd solana-longtail-watch-agent
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate &amp;&amp; pip install -r requirements.txt
+agent memo --demo</code></pre>
+      <p class="small">Clean-clone test: scheduled Day 4 (13 Dec) — no command exists yet, so none is printed here.</p>
+      <p class="small">Links: <a href="https://github.com/pikyoe/solana-longtail-watch-agent">GitHub</a> · <a href="/demo">Demo memo (BONK)</a>{% if latest_brief %} · <a href="/briefs/{{ latest_brief.date }}">Latest brief ({{ latest_brief.date }})</a>{% endif %}{% if demo_snapshot_rel %} · <a href="/{{ demo_snapshot_rel }}">Demo snapshot (JSON)</a>{% endif %}. Demo video — recording 14 Dec.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Data by CoinGecko API · On-chain data: Solana RPC · Quotes: Jupiter. MIT licence. Not financial advice.</p>
+    </div>
+  </footer>
+</body>
+</html>

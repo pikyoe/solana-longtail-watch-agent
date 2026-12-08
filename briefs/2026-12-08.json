@@ -1,0 +1,293 @@
+{
+  "date": "2026-12-08",
+  "deferred": [
+    {
+      "age_hours": 8.387566537777777,
+      "dex": "pumpswap",
+      "fdv_usd": 10865086.268828,
+      "mint": "kcLUQf8jwE3Yt78pFuisrxxJhujweCUGMB4HhwGpump",
+      "name": "L2P / SOL",
+      "pool_address": "CDqSrwdi7tdqicZ4snabcBzt7bQdhBrJy4PHXPRZvxVZ",
+      "pool_created_at": "2026-12-08T12:34:15Z",
+      "reason": "passed screening \u2014 memo deferred (cap: 5 full memos per run)",
+      "reserve_usd": 213589.5435,
+      "volume_24h_usd": 111678.088707561
+    },
+    {
+      "age_hours": 17.032288761666667,
+      "dex": "pumpswap",
+      "fdv_usd": 26868942.2720675,
+      "mint": "SZicbBbwbAA7B1JThd2cS9K9Rg82U6GVKo123Nypump",
+      "name": "L2P / SOL",
+      "pool_address": "2AvEJe445cFZ3gHJr9zH9MqxfemzVv2CHxcZhSJhhHC3",
+      "pool_created_at": "2026-12-08T03:55:34Z",
+      "reason": "passed screening \u2014 memo deferred (cap: 5 full memos per run)",
+      "reserve_usd": 336418.0537,
+      "volume_24h_usd": 186020.073838563
+    },
+    {
+      "age_hours": 17.88117765222222,
+      "dex": "pumpswap",
+      "fdv_usd": 100459429.572727,
+      "mint": "J18TACkdK58xpikRourT4FFtrQQ811zUvnJhBVdqpump",
+      "name": "AU79 / SOL",
+      "pool_address": "DrLFqmxjj2ELbPqKiQgCUN5P61GmCX23Y8NNEGWrtAJZ",
+      "pool_created_at": "2026-12-08T03:04:38Z",
+      "reason": "passed screening \u2014 memo deferred (cap: 5 full memos per run)",
+      "reserve_usd": 653148.46,
+      "volume_24h_usd": 377054.485035325
+    },
+    {
+      "age_hours": 18.00062209861111,
+      "dex": "pumpswap",
+      "fdv_usd": 302737.255454591,
+      "mint": "5QfUiUiEq9Dj71D9tqfhXn5Wx18TRvvp4Ue8zZGppaHm",
+      "name": "QBTC / SOL",
+      "pool_address": "DHN1WabjCg28JcZ5a35UCvsCtrPYRtkicnFCygMiYYj9",
+      "pool_created_at": "2026-12-08T02:57:28Z",
+      "reason": "passed screening \u2014 memo deferred (cap: 5 full memos per run)",
+      "reserve_usd": 110486.6809,
+      "volume_24h_usd": 4158996.0420382
+    },
+    {
+      "age_hours": 18.929510989444445,
+      "dex": "pumpswap",
+      "fdv_usd": 5345939.07178344,
+      "mint": "6or8RzdcQ8x1xbdy8WTnDWJkR6S6KjCmaasm1bUppump",
+      "name": "ACR / SOL",
+      "pool_address": "BkCEBZcZSvRz4aZFTpQSHq6op69QELrKYmynrwg8bEUU",
+      "pool_created_at": "2026-12-08T02:01:44Z",
+      "reason": "passed screening \u2014 memo deferred (cap: 5 full memos per run)",
+      "reserve_usd": 149690.9395,
+      "volume_24h_usd": 126703.633687123
+    },
+    {
+      "age_hours": 19.731177657777778,
+      "dex": "pumpswap",
+      "fdv_usd": 112969271.002598,
+      "mint": "ALTrUMCwTn8WggDKRxRaAaJu9sqpYeWEKh8Qrw2pump",
+      "name": "PCB / SOL",
+      "pool_address": "4cU3yHsiZffygnu9dos2GP6cWtwUHPRjxG6Ef82Q4Yy3",
+      "pool_created_at": "2026-12-08T01:13:38Z",
+      "reason": "passed screening \u2014 memo deferred (cap: 5 full memos per run)",
+      "reserve_usd": 691189.8443,
+      "volume_24h_usd": 365994.936351875
+    },
+    {
+      "age_hours": 19.817010992777778,
+      "dex": "pumpswap",
+      "fdv_usd": 340033458.021738,
+      "mint": "GqnGXHfVyQWvCSEmqzAEMyHe8XdPmYJzNMxCYcqFpump",
+      "name": "UBF / SOL",
+      "pool_address": "6AwiVfbCrPLjSwGeFm4ACRbbHAf1nbXNVTssbk6yChFk",
+      "pool_created_at": "2026-12-08T01:08:29Z",
+      "reason": "passed screening \u2014 memo deferred (cap: 5 full memos per run)",
+      "reserve_usd": 1200197.1431,
+      "volume_24h_usd": 758086.005332411
+    },
+    {
+      "age_hours": 23.49228877222222,
+      "dex": "pumpswap",
+      "fdv_usd": 137258817.325184,
+      "mint": "Bq2C4MVV6gYoEWyBNP4YGwLwc4PPi4TpVbDiFwkDpump",
+      "name": "GORF / SOL",
+      "pool_address": "7nQHYtcjCLmWPoMp7fzjiZK4uHMVbWfRDQ7grM1tLZfG",
+      "pool_created_at": "2026-12-07T21:27:58Z",
+      "reason": "passed screening \u2014 memo deferred (cap: 5 full memos per run)",
+      "reserve_usd": 761862.598,
+      "volume_24h_usd": 436251.971425217
+    },
+    {
+      "age_hours": 26.790622112222223,
+      "dex": "pumpswap",
+      "fdv_usd": 164171988.761956,
+      "mint": "7ydEGFVw6HPRU6MteaHAroexy88dX3AUWDwdue8spump",
+      "name": "UBF / SOL",
+      "pool_address": "9Z9Ao7uCY9wwZNeiQdL6hgPDR46ytURcRgGHGe3Bb4K",
+      "pool_created_at": "2026-12-07T18:10:04Z",
+      "reason": "passed screening \u2014 memo deferred (cap: 5 full memos per run)",
+      "reserve_usd": 835721.695,
+      "volume_24h_usd": 218576.792119357
+    },
+    {
+      "age_hours": 26.888677669444444,
+      "dex": "pumpswap",
+      "fdv_usd": 99192436.0658225,
+      "mint": "3mJBCKFgUHa8UHGt1bY388tk2yPkv53cvb5DjQp8pump",
+      "name": "DOF / SOL",
+      "pool_address": "BvFNF636vwLMjyC3Fzv8s9aeS5hEDgkew2QqCBYgFwDa",
+      "pool_created_at": "2026-12-07T18:04:11Z",
+      "reason": "passed screening \u2014 memo deferred (cap: 5 full memos per run)",
+      "reserve_usd": 647779.637,
+      "volume_24h_usd": 134916.716315485
+    },
+    {
+      "age_hours": 28.022844338055556,
+      "dex": "pumpswap",
+      "fdv_usd": 110501266.755716,
+      "mint": "TnHztC5neo9BuVkYB8WTsPkLhLY6MJXjSA6cbYxpump",
+      "name": "AOF / SOL",
+      "pool_address": "7E6Uxxgsp7jr2pYDy7ZH1gUipeTrusdb1Km9q66ch4yo",
+      "pool_created_at": "2026-12-07T16:56:08Z",
+      "reason": "passed screening \u2014 memo deferred (cap: 5 full memos per run)",
+      "reserve_usd": 683658.1164,
+      "volume_24h_usd": 86406.9485180523
+    },
+    {
+      "age_hours": 28.154233228611112,
+      "dex": "pumpswap",
+      "fdv_usd": 3977620815.87634,
+      "mint": "RZJskm7pApxMveHm7wZeUCcPv8a2UzPqQx52t6Npump",
+      "name": "UBF / SOL",
+      "pool_address": "7vJUojJbgwuKXm41MYarBznfGKJV1qJiBMn3Dp2jRbBJ",
+      "pool_created_at": "2026-12-07T16:48:15Z",
+      "reason": "passed screening \u2014 memo deferred (cap: 5 full memos per run)",
+      "reserve_usd": 4106912.4774,
+      "volume_24h_usd": 455695.234760681
+    }
+  ],
+  "deferred_count": 12,
+  "flagged": [
+    {
+      "age_hours": 1.14,
+      "dex": "pumpswap",
+      "fdv_usd": 64473.19286,
+      "gt_score": 80.25974025974025,
+      "mint": "CgG4AYjCMAtuvUxzN43qeuwk9LC3onhQDwcg2iTuzUQ",
+      "name": "American Crypto Reserve",
+      "pool_address": "4sC86Y5Tzx1Mj35SFiMGQBhyfccwWeGD2JWuENm8Pp7y",
+      "pool_created_at": "2026-12-08T19:48:55Z",
+      "reason": "Risk score 51/100 (our computation): weakest factor is holder concentration at 5.0/100 \u2014 top-10 holders hold 97.79%; top-40 hold 99.88%.",
+      "reserve_usd": 109245.2304,
+      "score": 51,
+      "snapshot_ref": "memos/CgG4AYjCMAtuvUxzN43qeuwk9LC3onhQDwcg2iTuzUQ/1796763466.json",
+      "symbol": "ACR",
+      "verdict": "CAUTION",
+      "volume_24h_usd": 5935890.22135334
+    },
+    {
+      "age_hours": 2.88,
+      "dex": "pumpswap",
+      "fdv_usd": 174319.6248,
+      "gt_score": 77.66233766233765,
+      "mint": "BrX94XC9jhptyZZJquKMjF8p2pDZeDn1NoQvUf5CFRtV",
+      "name": "Antseed",
+      "pool_address": "4UzHazmR9uqqUFzEuiyZpF1wpeumYTR2t9a9WFHJG7D8",
+      "pool_created_at": "2026-12-08T18:04:37Z",
+      "reason": "Risk score 46/100 (our computation): weakest factor is holder concentration at 5.0/100 \u2014 top-10 holders hold 91.39%; top-40 hold 99.96%.",
+      "reserve_usd": 166469.5709,
+      "score": 46,
+      "snapshot_ref": "memos/BrX94XC9jhptyZZJquKMjF8p2pDZeDn1NoQvUf5CFRtV/1796763479-1.json",
+      "symbol": "ANTS",
+      "verdict": "CAUTION",
+      "volume_24h_usd": 18387304.7612032
+    },
+    {
+      "age_hours": 4.04,
+      "dex": "meteora",
+      "fdv_usd": 14046880.6109013,
+      "gt_score": 93.24675324675324,
+      "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+      "name": "Claudia",
+      "pool_address": "7zEvbdNAVVCok2o37XGzo49Ub2rZfyaGy1xYV9F5rt47",
+      "pool_created_at": "2026-12-08T16:55:04Z",
+      "reason": "Risk score 80/100 (our computation): weakest factor is volatility at 60.0/100 \u2014 max drawdown 37.8% over 30 daily rows; daily-return std 26.3%.",
+      "reserve_usd": 34524.9234,
+      "score": 80,
+      "snapshot_ref": "memos/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM/1796763491-1.json",
+      "symbol": "CLAUDIA",
+      "verdict": "PASS",
+      "volume_24h_usd": 26925.6497108545
+    },
+    {
+      "age_hours": 6.26,
+      "dex": "pumpswap",
+      "fdv_usd": 174580.664175099,
+      "gt_score": 78.96103896103895,
+      "mint": "6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug",
+      "name": "Quantum Resistant Ledger",
+      "pool_address": "DFPjJ4pK5WHkMmBPKiovqrbTG1kg4yCc7sonrBnN9D3V",
+      "pool_created_at": "2026-12-08T14:41:44Z",
+      "reason": "Risk score 54/100 (our computation): weakest factor is holder concentration at 20.0/100 \u2014 top-10 holders hold 88.52%; top-40 hold 99.30%.",
+      "reserve_usd": 185419.5475,
+      "score": 54,
+      "snapshot_ref": "memos/6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug/1796763504-1.json",
+      "symbol": "QRL",
+      "verdict": "CAUTION",
+      "volume_24h_usd": 32801411.423693
+    },
+    {
+      "age_hours": 6.57,
+      "dex": "pumpswap",
+      "fdv_usd": 0.08600838904,
+      "gt_score": 77.76623376623377,
+      "mint": "GeLmsRLpL9acAJWoX26dHdd5gUwZVjPQ1T8Agq7Efhat",
+      "name": "\u6881\u6770\u8d22",
+      "pool_address": "BsEnqNnvNSTYZCq45fUvx84hWWP5eBpB7oAnaq5WshbP",
+      "pool_created_at": "2026-12-08T14:23:15Z",
+      "reason": "Risk score 46/100 (our computation): weakest factor is liquidity at 10.0/100 \u2014 total reserve $0; 24h volume/reserve 401102335261.1x \u2014 capped at 50 (volume/reserve > 20x, wash-volume suspicion).",
+      "reserve_usd": 4120264.0536,
+      "score": 46,
+      "snapshot_ref": "memos/GeLmsRLpL9acAJWoX26dHdd5gUwZVjPQ1T8Agq7Efhat/1796763515-1.json",
+      "symbol": "\u6881\u6770\u8d22",
+      "verdict": "CAUTION",
+      "volume_24h_usd": 110495.030760691
+    }
+  ],
+  "flagged_count": 5,
+  "rules": {
+    "_note": "Megafilter screening rules for the scout (design.md Scout brief). Values are starting points; sanity-check against live megafilter output in build.",
+    "max_pool_age_hours": 72,
+    "min_good_gt_score": 60,
+    "min_liquidity_usd": 10000,
+    "min_pool_age_hours": 1,
+    "min_volume_24h_usd": 5000
+  },
+  "run_at": "2026-12-08T20:58:35.577251Z",
+  "screened_out": [
+    {
+      "age_hours": 0.7958998297222223,
+      "dex": "pumpswap",
+      "fdv_usd": 56308.15145,
+      "mint": "QP86LHfmaXMV2wxtbfYihvNvbDz5w2h3CHQqvw4C7oM",
+      "name": "STONK / SOL",
+      "pool_address": "BNm7cTfgTh1ZPgtYkoFCDudRC1BraDfQUaj6HHMV6PqY",
+      "pool_created_at": "2026-12-08T20:09:45Z",
+      "reserve_usd": 93441.5656,
+      "screened_out_reasons": [
+        "pool age 0.8h < min 1h (too fresh to judge)"
+      ],
+      "volume_24h_usd": 3113922.47073763
+    },
+    {
+      "age_hours": 0.7972887383333334,
+      "dex": "pumpswap",
+      "fdv_usd": 44613.81858,
+      "mint": "13qfa3m7vN2oLZfqosgY7jZxmWLXeT2tdj72Ro7Dppc6",
+      "name": "ACR / SOL",
+      "pool_address": "4fjvEgeX6tT8og4oStUfE7s5kx1ZPhTRs6XyeWBZP78D",
+      "pool_created_at": "2026-12-08T20:09:40Z",
+      "reserve_usd": 77055.5563,
+      "screened_out_reasons": [
+        "pool age 0.8h < min 1h (too fresh to judge)"
+      ],
+      "volume_24h_usd": 2006191.82768953
+    },
+    {
+      "age_hours": 0.8895109691666667,
+      "dex": "pumpswap",
+      "fdv_usd": 69823.87057,
+      "mint": "CSf3nLxxPpue1UXamY2YukPPCgfhuMTGriFRR2jBGBXp",
+      "name": "Poppy / SOL",
+      "pool_address": "HjHDCTfKaprF6HrQqxM4wRbcu7uR2CpXnQbfYLoSSKVQ",
+      "pool_created_at": "2026-12-08T20:04:08Z",
+      "reserve_usd": 116849.9003,
+      "screened_out_reasons": [
+        "pool age 0.9h < min 1h (too fresh to judge)"
+      ],
+      "volume_24h_usd": 3115073.57458564
+    }
+  ],
+  "screened_out_count": 3,
+  "screened_total": 20
+}

@@ -1,0 +1,3 @@
+# Raw JSON snapshots live here: memos/<mint>/<timestamp>.json
+# (design.md memo §10). This file only keeps the empty directory in git.
+# TODO (Day 2): ship one real demo snapshot (fetched live, keys stripped).

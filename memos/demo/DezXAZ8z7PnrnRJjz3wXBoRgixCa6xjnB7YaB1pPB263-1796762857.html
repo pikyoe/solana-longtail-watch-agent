@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Memo — Bonk — PASS</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 780px; margin: 2rem auto; padding: 0 1rem; line-height: 1.45; }
+    .verdict { font-size: 1.4rem; font-weight: 700; }
+    .verdict.PASS { color: #166534; }
+    .verdict.CAUTION { color: #92400e; }
+    .verdict.BLOCK { color: #991b1b; }
+    .badge { display: inline-block; padding: 0.2rem 0.6rem; border: 1px solid #888; border-radius: 4px; font-size: 0.85rem; }
+    .badge.stale { background: #fff3cd; }
+    .badge.demo { background: #dbeafe; }
+    section { margin-top: 1.5rem; }
+    code { word-break: break-all; }
+    .cit { font-size: 0.78rem; color: #555; }
+    .unknown { color: #666; font-style: italic; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+    th, td { border: 1px solid #ccc; padding: 0.35rem 0.5rem; text-align: left; }
+    th { background: #f3f4f6; }
+    .num { text-align: right; }
+  </style>
+</head>
+<body>
+  <!-- Verdict-first layout (design.md Memo structure §0) -->
+  <h1>Diligence memo</h1>
+  <p>
+    Bonk (Bonk)
+    &middot; Mint: <code>DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263</code> &middot; Chain: Solana
+  </p>
+  <p class="verdict PASS">Verdict: PASS</p>
+  <ul>
+    
+    <li>Risk score 81/100 (our computation): weakest factor is holder concentration at 60.0/100 — top-10 holders hold 40.98%; top-40 hold 62.17%.
+      <span class="cit">[coingecko — /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info — data.attributes — 2026-12-08T20:47:26.762925Z]</span>
+    </li>
+    
+  </ul>
+
+  
+  <p><span class="badge demo">Cached demo data — built 2026-12-08T20:47:37.769368Z from a real fetched snapshot (/home/hatch/workspace/coingecko-hackathon/solana-longtail-watch-agent/memos/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/1796762857.json). No live fetch was made for this render; figures may be stale.</span></p>
+  
+  
+  <p><span class="badge">cached at 2026-12-08T20:47:27.569709Z</span></p>
+  
+
+  <section>
+    <h2>Summary</h2>
+    <p>Bonk (Bonk) scores 81/100 (our computation) — verdict PASS. Price $1.895174e-06, 24h -2.31%; FDV $166,764,440; total reserve $1,308,178; 24h volume $557,642.34. GT score 56.6. Top-10 holders control 40.98% of supply.</p>
+    <p class="cit">template summary — LLM unavailable</p>
+  </section>
+
+  <section>
+    <h2>§1 Identity</h2>
+    
+    <ul>
+      <li>Name: Bonk</li>
+      <li>Symbol: Bonk</li>
+      <li>Mint: <code>DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263</code></li>
+      <li>Chain: Solana</li>
+      <li>CoinGecko coin id: bonk</li>
+      <li>Decimals: 5</li>
+      <li>Categories: Bonk Flippers, Charms Character</li>
+      <li>Top pool created at: 2026-05-01T00:00:04Z</li>
+      <li>Launchpad / graduation: <span class="unknown">unknown — no launchpad or graduation field in token_info / top_pools</span></li>
+      <li>Developer address: <code>ERo5RiMfU5GcuWwmikUr6ZpcCGy79nmMrpmTak6DmDQG</code></li>
+    </ul>
+    <p class="cit">coingecko — /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info — data.attributes — 2026-12-08T20:47:26.762925Z</p><p class="cit">coingecko — /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?include=top_pools — data.attributes — 2026-12-08T20:47:26.859274Z</p>
+  </section>
+
+  <section>
+    <h2>§2 Price &amp; liquidity</h2>
+    
+    <ul>
+      <li>Price: $1.895174022e-06</li>
+      <li>24h change: -2.31%</li>
+      <li>FDV: $166764439.70</li>
+      <li>Market cap: $166764439.70</li>
+      <li>Total reserve: $1308178.22</li>
+      <li>24h volume: $557642.34</li>
+      <li>24h volume / reserve: 0.4x</li>
+    </ul>
+    
+    <h3>Top pools</h3>
+    <table>
+      <tr><th>Pool</th><th>DEX</th><th class="num">Reserve (USD)</th><th class="num">24h volume (USD)</th><th class="num">24h change</th></tr>
+      
+      <tr>
+        <td>Bonk / SOL</td><td>orca</td>
+        <td class="num">$184683.97</td>
+        <td class="num">$249256.65</td>
+        <td class="num">-2.31%</td>
+      </tr>
+      
+      <tr>
+        <td>Bonk / USDC</td><td>meteora</td>
+        <td class="num">$188224.41</td>
+        <td class="num">$235013.84</td>
+        <td class="num">-1.98%</td>
+      </tr>
+      
+      <tr>
+        <td>Bonk / SOL</td><td>orca</td>
+        <td class="num">$47726.31</td>
+        <td class="num">$7574.33</td>
+        <td class="num">-1.59%</td>
+      </tr>
+      
+    </table>
+    
+    <p class="cit">coingecko — /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?include=top_pools — data.attributes — 2026-12-08T20:47:26.859274Z</p>
+  </section>
+
+  <section>
+    <h2>§3 Security flags</h2>
+    
+    <ul>
+      <li>Mint authority (CoinGecko): no (revoked)</li>
+      <li>Freeze authority (CoinGecko): no (revoked)</li>
+      <li>RPC cross-check: mint revoked, freeze revoked — CoinGecko and RPC agree</li>
+      <li>Token program: spl-token (SPL Token vs Token-2022, via Solana RPC)</li>
+      <li>GT score: 56.65 (pool 62.857, transaction 80.0, creation 100.0, info 100.0, holders 68.75)</li>
+      <li>Honeypot: <span class="unknown">unknown — never rendered "safe" (is_honeypot is "unknown" even for BONK)</span></li>
+      <li>Developer holding: 0.0%</li>
+    </ul>
+    <p class="cit">coingecko — /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info — data.attributes — 2026-12-08T20:47:26.762925Z</p><p class="cit">solana_rpc — solana-rpc/getAccountInfo — result.value.data.parsed.info — 2026-12-08T20:47:26.496545Z</p>
+  </section>
+
+  <section>
+    <h2>§4 Holders</h2>
+    
+    <ul>
+      <li>Holder count: 1015285</li>
+      <li>Distribution: top-10 40.975%, 11–20 9.9639%, 21–40 11.229%, rest 37.8321% (top-40 62.1679%)</li>
+      <li>Top-holder share: 10.3951%</li>
+    </ul>
+    
+    <table>
+      <tr><th>Rank</th><th>Address / label</th><th class="num">Share</th><th class="num">Value (USD)</th></tr>
+      
+      <tr>
+        <td>1</td>
+        <td><code>51yZyDSnec4xnUv7XLRVYcDyV4x3wUtzrDcRaYbmQU5j</code></td>
+        <td class="num">10.3951%</td>
+        <td class="num">$17335337.15</td>
+      </tr>
+      
+      <tr>
+        <td>2</td>
+        <td><code>9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM</code> (Wallet 3)</td>
+        <td class="num">9.4858%</td>
+        <td class="num">$15818916.65</td>
+      </tr>
+      
+      <tr>
+        <td>3</td>
+        <td><code>5LnceirzvTMr1Knv2gnw71iM96q35PEGeRZ7iRiXYzA7</code></td>
+        <td class="num">6.0996%</td>
+        <td class="num">$10171945.38</td>
+      </tr>
+      
+      <tr>
+        <td>4</td>
+        <td><code>3B7XAQrLoEMDEGvX8569F9GRb9PcXXocJmj5wvhhei9z</code></td>
+        <td class="num">3.0554%</td>
+        <td class="num">$5095309.97</td>
+      </tr>
+      
+      <tr>
+        <td>5</td>
+        <td><code>8Mm46CsqxiyAputDUp2cXHg41HE3BfynTeMBDwzrMZQH</code></td>
+        <td class="num">2.9535%</td>
+        <td class="num">$4925425.33</td>
+      </tr>
+      
+      <tr>
+        <td>6</td>
+        <td><code>DDrxSAP14UxBJ9Xz2EaqM9WSTuavX6SuBNtsDpiVhGr6</code></td>
+        <td class="num">2.4528%</td>
+        <td class="num">$4090327.06</td>
+      </tr>
+      
+      <tr>
+        <td>7</td>
+        <td><code>AVPKzX2QZ8E23SWR728yhMTnnqr9UjAZdgemfaE3qHg5</code></td>
+        <td class="num">2.0249%</td>
+        <td class="num">$3376739.58</td>
+      </tr>
+      
+      <tr>
+        <td>8</td>
+        <td><code>2Ejnns2Fd5gsZdFJbnkZmQEwbrgoiMc2ikKcS2z2Ps3e</code></td>
+        <td class="num">1.7768%</td>
+        <td class="num">$2962993.52</td>
+      </tr>
+      
+      <tr>
+        <td>9</td>
+        <td><code>Am8MAEorCMAKxphqjAz3Ff59NEwPm4W2eS3DQLi2B4hg</code></td>
+        <td class="num">1.4879%</td>
+        <td class="num">$2481361.68</td>
+      </tr>
+      
+      <tr>
+        <td>10</td>
+        <td><code>1tjoQzWg21ceMAhyLVs4s2Zc1Pm27mLTcJ9EfEFu7km</code></td>
+        <td class="num">1.2432%</td>
+        <td class="num">$2073173.34</td>
+      </tr>
+      
+    </table>
+    
+    <p class="cit">RPC getTokenLargestAccounts: not fetched — public RPC rate-limits getTokenLargestAccounts (429 after ~2 calls, verified 2026-12-09); CoinGecko top_holders is the primary holder source</p>
+    <p class="cit">coingecko — /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info — data.attributes — 2026-12-08T20:47:26.762925Z</p><p class="cit">coingecko — /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/top_holders — data.attributes.holders — 2026-12-08T20:47:26.949654Z</p>
+  </section>
+
+  <section>
+    <h2>§5 Volatility &amp; drawdown</h2>
+    
+    
+    <ul>
+      <li>Daily rows: 30</li>
+      <li>Period return: -32.24%</li>
+      <li>Max drawdown: 39.83%</li>
+      <li>Mean daily return: -1.18%</li>
+      <li>Daily-return std: 5.37%</li>
+      <li>7-day change: -10.94%</li>
+      <li>30-day change: -32.24%</li>
+    </ul>
+    
+    <p>Token vs SOL daily-return correlation r = 0.54 (3 overlapping days) — the token moves with SOL.</p>
+    <p>Wash / imbalance footnote: 0 anomalous of 300 sampled trades</p>
+    <p class="cit">coingecko — /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/ohlcv/day?limit=30 — data.attributes.ohlcv_list — 2026-12-08T20:47:26.593785Z</p><p class="cit">coingecko — /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/ohlcv/day?limit=30 — data.attributes.ohlcv_list — 2026-12-08T20:47:27.040537Z</p><p class="cit">coingecko — /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/trades — data — 2026-12-08T20:47:27.287393Z</p>
+  </section>
+
+  <section>
+    <h2>§6 Comparables</h2>
+    <p>Curated same-category peers from config.json (algorithmic comparables are cut per design.md).</p>
+    <table>
+      <tr><th>Peer</th><th>Category</th><th class="num">Price (USD)</th><th class="num">FDV (USD)</th><th class="num">Reserve (USD)</th></tr>
+      
+      <tr>
+        <td>Wrapped SOL (SOL)</td><td>layer-1 / base asset</td>
+        <td class="num">$60.4631098711</td>
+        <td class="num">$839351893.86</td>
+        <td class="num">$16053913400.51</td>
+      </tr>
+      
+      <tr>
+        <td>USD Coin (USDC)</td><td>stablecoin</td>
+        <td class="num">$1.0005897748</td>
+        <td class="num">$8616216537.52</td>
+        <td class="num">$299630050.71</td>
+      </tr>
+      
+      <tr>
+        <td>Bonk (BONK)</td><td>meme</td>
+        <td class="num">$1.895174022e-06</td>
+        <td class="num">$166764439.70</td>
+        <td class="num">$1308178.22</td>
+      </tr>
+      
+      <tr>
+        <td>Jupiter (JUP)</td><td>defi / dex aggregator</td>
+        <td class="num">$0.2003523989</td>
+        <td class="num">$1374715055.21</td>
+        <td class="num">$3174250.45</td>
+      </tr>
+      
+      <tr>
+        <td>Raydium (RAY)</td><td>defi / dex</td>
+        <td class="num">$1.2007006579</td>
+        <td class="num">$666385556.14</td>
+        <td class="num">$6806958.25</td>
+      </tr>
+      
+    </table>
+    <p>Peer median reserve/FDV: 0.0102</p>
+  </section>
+
+  <section>
+    <h2>§7 Execution gate (Jupiter)</h2>
+    
+    <p>Exit Trap: <strong>not detected</strong>
+    (sell impact ≥ 1.0% and ≥ 5.0x buy impact at the same size)</p>
+    
+    <table>
+      <tr><th>Size (USD)</th><th>Side</th><th class="num">Price impact</th><th>Route</th></tr>
+      
+      <tr><td>$100.0</td><td>buy</td><td class="num">0.0%</td><td>Meteora DLMM, Byreal, Scorch</td></tr>
+      <tr><td>$100.0</td><td>sell</td><td class="num">0.0028614291469669637%</td><td>Scorch, BisonFi</td></tr>
+      
+      <tr><td>$500.0</td><td>buy</td><td class="num">0.0%</td><td>Deriverse, Deriverse, Scorch</td></tr>
+      <tr><td>$500.0</td><td>sell</td><td class="num">0.0031933951508488633%</td><td>Scorch</td></tr>
+      
+      <tr><td>$2000.0</td><td>buy</td><td class="num">0.0%</td><td>Scorch, Raydium CLMM, Whirlpool</td></tr>
+      <tr><td>$2000.0</td><td>sell</td><td class="num">0.004563482256150925%</td><td>Whirlpool, Meteora DLMM, Scorch</td></tr>
+      
+    </table>
+    
+    <p class="cit">jupiter — https://lite-api.jup.ag/swap/v1/quote — priceImpactPct — 2026-12-08T20:47:35.084142Z</p>
+  </section>
+
+  <section>
+    <h2>§8 Risk score</h2>
+    
+    <p><strong>81/100</strong> (our computation) — verdict PASS</p>
+    <p class="cit">score = (25×100 + 20×60 + 15×95 + 20×60 + 10×80 + 10×100) / 100 = 81.25 → 81 (our computation — weights sum to 100)</p>
+    <table>
+      <tr><th>Factor</th><th class="num">Weight</th><th class="num">Score</th><th class="num">Contribution</th><th>Note</th></tr>
+      
+      <tr>
+        <td>authority risk</td>
+        <td class="num">15.0</td><td class="num">95.0</td><td class="num">14.25</td>
+        <td>mint + freeze authorities revoked; GT score 56.6 (GT 40–60: -5)</td>
+      </tr>
+      
+      <tr>
+        <td>comparables</td>
+        <td class="num">10.0</td><td class="num">80.0</td><td class="num">8.0</td>
+        <td>reserve/FDV 0.008 vs peer median 0.010 (0.77x)</td>
+      </tr>
+      
+      <tr>
+        <td>holder concentration</td>
+        <td class="num">20.0</td><td class="num">60.0</td><td class="num">12.0</td>
+        <td>top-10 holders hold 40.98%; top-40 hold 62.17%</td>
+      </tr>
+      
+      <tr>
+        <td>jupiter gap</td>
+        <td class="num">10.0</td><td class="num">100.0</td><td class="num">10.0</td>
+        <td>worst sell impact 0.005%</td>
+      </tr>
+      
+      <tr>
+        <td>liquidity</td>
+        <td class="num">25.0</td><td class="num">100.0</td><td class="num">25.0</td>
+        <td>total reserve $1,308,178; 24h volume/reserve 0.4x</td>
+      </tr>
+      
+      <tr>
+        <td>volatility</td>
+        <td class="num">20.0</td><td class="num">60.0</td><td class="num">12.0</td>
+        <td>max drawdown 39.8% over 30 daily rows; daily-return std 5.4%</td>
+      </tr>
+      
+    </table>
+    <p>Verdict bands: PASS score &gt;= 70 · CAUTION 45 &lt;= score &lt; 70 · BLOCK score &lt; 45.</p>
+    <p>Exit Trap caps the verdict at CAUTION, and forces BLOCK when it fires at $100 or worst sell impact &gt;= 5% — regardless of score.</p>
+  </section>
+
+  <section>
+    <h2>§9 Data gaps</h2>
+    
+    <ul>
+      
+      <li><strong>identity — launchpad/graduation:</strong> no launchpad or graduation field in token_info / top_pools</li>
+      
+      <li><strong>security — is_honeypot:</strong> is_honeypot is &#34;unknown&#34; in the API response (even for BONK) — not &#34;safe&#34;</li>
+      
+    </ul>
+    
+  </section>
+
+  <section>
+    <h2>§10 Snapshot &amp; attestation</h2>
+    
+    <p>Raw fetch JSON: <code>memos/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/1796762857.json</code> (keys stripped; every figure in this memo is reproducible from it).</p>
+    
+    <p>Agent-signed attestation: pending funding — Agent-signed SPL Memo attestation needs keypair funding approval (design.md Risks §9) — no tx faked.</p>
+  </section>
+
+  <section>
+    <h2>Citations</h2>
+    
+    <ul>
+      
+      <li>coingecko — /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info — data.attributes — 2026-12-08T20:47:26.762925Z</li>
+      
+      <li>coingecko — /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?include=top_pools — data.attributes — 2026-12-08T20:47:26.859274Z</li>
+      
+      <li>solana_rpc — solana-rpc/getAccountInfo — result.value.data.parsed.info — 2026-12-08T20:47:26.496545Z</li>
+      
+      <li>coingecko — /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/top_holders — data.attributes.holders — 2026-12-08T20:47:26.949654Z</li>
+      
+      <li>coingecko — /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/ohlcv/day?limit=30 — data.attributes.ohlcv_list — 2026-12-08T20:47:26.593785Z</li>
+      
+      <li>coingecko — /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/ohlcv/day?limit=30 — data.attributes.ohlcv_list — 2026-12-08T20:47:27.040537Z</li>
+      
+      <li>coingecko — /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/trades — data — 2026-12-08T20:47:27.287393Z</li>
+      
+      <li>coingecko — /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112?include=top_pools — data.attributes — 2026-12-08T20:47:37.494495Z</li>
+      
+      <li>coingecko — /onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v?include=top_pools — data.attributes — 2026-12-08T20:47:37.363281Z</li>
+      
+      <li>coingecko — /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?include=top_pools — data.attributes — 2026-12-08T20:47:35.088046Z (cached at 2026-12-08T20:47:27.569709Z)</li>
+      
+      <li>coingecko — /onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN?include=top_pools — data.attributes — 2026-12-08T20:47:37.575926Z</li>
+      
+      <li>coingecko — /onchain/networks/solana/tokens/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R?include=top_pools — data.attributes — 2026-12-08T20:47:37.768618Z</li>
+      
+      <li>jupiter — https://lite-api.jup.ag/swap/v1/quote — priceImpactPct — 2026-12-08T20:47:35.084142Z</li>
+      
+    </ul>
+    
+  </section>
+
+  <footer>
+    <p>Data by CoinGecko API &middot; On-chain data by GeckoTerminal &middot; On-chain data: Solana RPC</p>
+  </footer>
+</body>
+</html>

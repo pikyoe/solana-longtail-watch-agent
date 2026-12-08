@@ -1,0 +1,68 @@
+{
+  "_note": "STARTER DATA \u2014 verify every mint/category live in build (Day 1 endpoint verification). Comparables are a curated same-category peer list per design.md memo \u00a76; the algorithmic comparables idea is CUT.",
+  "alerts": {
+    "_note": "Watch alert thresholds (design.md Scout brief / Watch).",
+    "authority_flip": true,
+    "liquidity_drop_pct": 30,
+    "score_band_change": true,
+    "top_holder_dump_pct": 10
+  },
+  "comparables": [
+    {
+      "category": "layer-1 / base asset",
+      "mint": "So11111111111111111111111111111111111111112",
+      "name": "Wrapped SOL",
+      "symbol": "SOL"
+    },
+    {
+      "category": "stablecoin",
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "name": "USD Coin",
+      "symbol": "USDC"
+    },
+    {
+      "category": "meme",
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "name": "Bonk",
+      "symbol": "BONK"
+    },
+    {
+      "category": "defi / dex aggregator",
+      "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "name": "Jupiter",
+      "symbol": "JUP"
+    },
+    {
+      "category": "defi / dex",
+      "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "name": "Raydium",
+      "symbol": "RAY"
+    }
+  ],
+  "jupiter": {
+    "_note": "Exit Trap gate thresholds (design.md memo §7). Sell slippage is 'far worse' than buy when sell impact >= min_sell_impact_pct AND >= exit_trap_ratio x buy impact at the same size. Endpoint is lite-api v1, NOT v6 (v6 returns empty replies from this VM — verified live 2026-12-09, see jupiter.py).",
+    "endpoint": "https://lite-api.jup.ag/swap/v1/quote",
+    "exit_trap_min_sell_impact_pct": 1.0,
+    "exit_trap_ratio": 5.0,
+    "slippage_bps": 100
+  },
+  "rubric": {
+    "_note": "Starting weights from design.md Moat \u00a75 (ChatGPT proposal, to sanity-check in build). Printed in the memo itself (memo \u00a78).",
+    "weights": {
+      "authority_risk": 15,
+      "comparables": 10,
+      "holder_concentration": 20,
+      "jupiter_gap": 10,
+      "liquidity": 25,
+      "volatility": 20
+    }
+  },
+  "screening": {
+    "_note": "Megafilter screening rules for the scout (design.md Scout brief). Values are starting points; sanity-check against live megafilter output in build.",
+    "max_pool_age_hours": 72,
+    "min_good_gt_score": 60,
+    "min_liquidity_usd": 10000,
+    "min_pool_age_hours": 1,
+    "min_volume_24h_usd": 5000
+  }
+}

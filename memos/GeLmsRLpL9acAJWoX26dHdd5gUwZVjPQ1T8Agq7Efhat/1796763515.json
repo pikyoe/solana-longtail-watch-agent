@@ -1,0 +1,87 @@
+{
+  "body": {
+    "exit_trap": false,
+    "exit_trap_sizes": [],
+    "fetched_at": "2026-12-08T20:58:35.568363Z",
+    "mint": "GeLmsRLpL9acAJWoX26dHdd5gUwZVjPQ1T8Agq7Efhat",
+    "sizes": {
+      "100.0": {
+        "buy": {
+          "fetched_at": "2026-12-08T20:58:29.624167Z",
+          "inAmount": 1667778519,
+          "outAmount": 35085068426,
+          "priceImpactPct": 0.9873470497175433,
+          "route": [
+            "Pump.fun Amm"
+          ],
+          "side": "buy",
+          "size_usd": 100.0,
+          "source": "jupiter"
+        },
+        "sell": {
+          "fetched_at": "2026-12-08T20:58:30.719178Z",
+          "inAmount": 1162677282020628480,
+          "outAmount": 20000,
+          "priceImpactPct": 0.999999999971399,
+          "route": [
+            "Pump.fun Amm"
+          ],
+          "side": "sell",
+          "size_usd": 100.0,
+          "source": "jupiter"
+        }
+      },
+      "500.0": {
+        "buy": {
+          "fetched_at": "2026-12-08T20:58:32.090798Z",
+          "inAmount": 8338892595,
+          "outAmount": 35085405035,
+          "priceImpactPct": 0.9974694596684838,
+          "route": [
+            "Pump.fun Amm"
+          ],
+          "side": "buy",
+          "size_usd": 500.0,
+          "source": "jupiter"
+        },
+        "sell": {
+          "fetched_at": "2026-12-08T20:58:33.178405Z",
+          "inAmount": 5813386410103141376,
+          "outAmount": 20000,
+          "priceImpactPct": 0.9999999999942806,
+          "route": [
+            "Pump.fun Amm"
+          ],
+          "side": "sell",
+          "size_usd": 500.0,
+          "source": "jupiter"
+        }
+      },
+      "2000.0": {
+        "buy": {
+          "fetched_at": "2026-12-08T20:58:34.446366Z",
+          "inAmount": 33355570380,
+          "outAmount": 35085468149,
+          "priceImpactPct": 0.9993672437366529,
+          "route": [
+            "Pump.fun Amm"
+          ],
+          "side": "buy",
+          "size_usd": 2000.0,
+          "source": "jupiter"
+        },
+        "sell": {
+          "error": "Jupiter quote failed: HTTP 400 (GeLmsRLp->So111111 amount=23253545640412565504)",
+          "side": "sell",
+          "size_usd": 2000.0
+        }
+      }
+    },
+    "source": "jupiter",
+    "thresholds": {
+      "exit_trap_min_sell_impact_pct": 1.0,
+      "exit_trap_ratio": 5.0
+    }
+  },
+  "endpoint": "https://lite-api.jup.ag/swap/v1/quote"
+}

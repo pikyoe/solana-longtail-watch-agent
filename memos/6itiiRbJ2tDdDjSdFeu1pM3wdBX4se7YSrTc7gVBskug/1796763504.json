@@ -1,0 +1,94 @@
+{
+  "body": {
+    "exit_trap": false,
+    "exit_trap_sizes": [],
+    "fetched_at": "2026-12-08T20:58:24.039813Z",
+    "mint": "6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug",
+    "sizes": {
+      "100.0": {
+        "buy": {
+          "fetched_at": "2026-12-08T20:58:16.939805Z",
+          "inAmount": 1667778519,
+          "outAmount": 569614819160,
+          "priceImpactPct": 0.0004381877820657269,
+          "route": [
+            "Pump.fun Amm"
+          ],
+          "side": "buy",
+          "size_usd": 100.0,
+          "source": "jupiter"
+        },
+        "sell": {
+          "fetched_at": "2026-12-08T20:58:18.313446Z",
+          "inAmount": 569629552403,
+          "outAmount": 1654943200,
+          "priceImpactPct": 0.007279326136981762,
+          "route": [
+            "Pump.fun Amm"
+          ],
+          "side": "sell",
+          "size_usd": 100.0,
+          "source": "jupiter"
+        }
+      },
+      "500.0": {
+        "buy": {
+          "fetched_at": "2026-12-08T20:58:19.860648Z",
+          "inAmount": 8338892595,
+          "outAmount": 2834764356036,
+          "priceImpactPct": 0.00427157436468789,
+          "route": [
+            "Pump.fun Amm"
+          ],
+          "side": "buy",
+          "size_usd": 500.0,
+          "source": "jupiter"
+        },
+        "sell": {
+          "fetched_at": "2026-12-08T20:58:21.173969Z",
+          "inAmount": 2848147762015,
+          "outAmount": 8239524922,
+          "priceImpactPct": 0.012195099079066688,
+          "route": [
+            "Pump.fun Amm"
+          ],
+          "side": "sell",
+          "size_usd": 500.0,
+          "source": "jupiter"
+        }
+      },
+      "2000.0": {
+        "buy": {
+          "fetched_at": "2026-12-08T20:58:22.666786Z",
+          "inAmount": 33355570380,
+          "outAmount": 11159841121980,
+          "priceImpactPct": 0.020093817896448683,
+          "route": [
+            "Pump.fun Amm"
+          ],
+          "side": "buy",
+          "size_usd": 2000.0,
+          "source": "jupiter"
+        },
+        "sell": {
+          "fetched_at": "2026-12-08T20:58:24.039764Z",
+          "inAmount": 11392591048061,
+          "outAmount": 32440648804,
+          "priceImpactPct": 0.02765821485901377,
+          "route": [
+            "Pump.fun Amm"
+          ],
+          "side": "sell",
+          "size_usd": 2000.0,
+          "source": "jupiter"
+        }
+      }
+    },
+    "source": "jupiter",
+    "thresholds": {
+      "exit_trap_min_sell_impact_pct": 1.0,
+      "exit_trap_ratio": 5.0
+    }
+  },
+  "endpoint": "https://lite-api.jup.ag/swap/v1/quote"
+}

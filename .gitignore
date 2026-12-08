@@ -1,0 +1,21 @@
+# Secrets / local state — never commit.
+.env
+agent-keypair.json
+
+# Watch state (file-state snapshots for the watch loop) — local only.
+state/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Logs
+*.log
+
+# memos/: raw JSON snapshots are CURATED — only the pinned demo memo + the
+# memos referenced by a published brief ship in the public repo (design.md
+# memo §10). Per-fetch intermediates stay local; add a curated snapshot with
+# `git add -f memos/<mint>/<ts>.json`.
+memos/**

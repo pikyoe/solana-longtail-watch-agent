@@ -1,0 +1,99 @@
+{
+  "body": {
+    "exit_trap": false,
+    "exit_trap_sizes": [],
+    "fetched_at": "2026-12-08T20:58:11.596990Z",
+    "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+    "sizes": {
+      "100.0": {
+        "buy": {
+          "fetched_at": "2026-12-08T20:58:04.727420Z",
+          "inAmount": 1667778519,
+          "outAmount": 6848279703,
+          "priceImpactPct": 0.004987848422112428,
+          "route": [
+            "BisonFi",
+            "Meteora DLMM"
+          ],
+          "side": "buy",
+          "size_usd": 100.0,
+          "source": "jupiter"
+        },
+        "sell": {
+          "fetched_at": "2026-12-08T20:58:06.040335Z",
+          "inAmount": 6876309689,
+          "outAmount": 1662859112,
+          "priceImpactPct": 0.0015937651081824955,
+          "route": [
+            "Pump.fun Amm"
+          ],
+          "side": "sell",
+          "size_usd": 100.0,
+          "source": "jupiter"
+        }
+      },
+      "500.0": {
+        "buy": {
+          "fetched_at": "2026-12-08T20:58:07.454162Z",
+          "inAmount": 8338892595,
+          "outAmount": 34203725620,
+          "priceImpactPct": 0.006579093732153094,
+          "route": [
+            "Pump.fun Amm"
+          ],
+          "side": "buy",
+          "size_usd": 500.0,
+          "source": "jupiter"
+        },
+        "sell": {
+          "fetched_at": "2026-12-08T20:58:08.775862Z",
+          "inAmount": 34381548447,
+          "outAmount": 8302415131,
+          "priceImpactPct": 0.003127303266816876,
+          "route": [
+            "Pump.fun Amm"
+          ],
+          "side": "sell",
+          "size_usd": 500.0,
+          "source": "jupiter"
+        }
+      },
+      "2000.0": {
+        "buy": {
+          "fetched_at": "2026-12-08T20:58:10.312700Z",
+          "inAmount": 33355570380,
+          "outAmount": 136468254571,
+          "priceImpactPct": 0.009156236983130348,
+          "route": [
+            "Meteora DLMM",
+            "Pump.fun Amm",
+            "Meteora DLMM"
+          ],
+          "side": "buy",
+          "size_usd": 2000.0,
+          "source": "jupiter"
+        },
+        "sell": {
+          "fetched_at": "2026-12-08T20:58:11.596940Z",
+          "inAmount": 137526193788,
+          "outAmount": 33041670090,
+          "priceImpactPct": 0.008010510655840264,
+          "route": [
+            "Meteora DLMM",
+            "Meteora DLMM",
+            "Pump.fun Amm"
+          ],
+          "side": "sell",
+          "size_usd": 2000.0,
+          "source": "jupiter"
+        }
+      }
+    },
+    "source": "jupiter",
+    "thresholds": {
+      "exit_trap_min_sell_impact_pct": 1.0,
+      "exit_trap_ratio": 5.0
+    }
+  },
+  "endpoint": "https://lite-api.jup.ag/swap/v1/quote"
+}

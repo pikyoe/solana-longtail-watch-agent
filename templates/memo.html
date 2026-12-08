@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memo — {{ memo.symbol or memo.mint }} — {{ memo.verdict }}</title>
+  <style>
+    /* Theme "Terminal editorial, light paper" (§2.3 — exact tokens) */
+    :root {
+      --paper: #fafaf7; --card: #ffffff; --ink: #17150f; --muted: #6b675c;
+      --line: #e3e0d6; --accent: #14f195; --accent-dark: #0d9e6a;
+      --solana-purple: #9945ff; --pass: #15803d; --caution: #b45309;
+      --block: #b91c1c; --warn-bg: #fef3c7; --block-bg: #fee2e2;
+      --pass-bg: #dcfce7; --unknown: #6b675c;
+      --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: var(--font-body); background: var(--paper); color: var(--ink);
+      max-width: 860px; margin: 0 auto; padding: 24px; font-size: 15px; line-height: 1.55;
+      font-variant-numeric: tabular-nums; }
+    h1 { font-size: 28px; line-height: 1.2; margin: 0 0 0.25rem; }
+    h2 { font-size: 18px; line-height: 1.3; border-left: 3px solid var(--accent-dark);
+      padding-left: 0.6rem; margin: 2rem 0 0.75rem; }
+    h3 { font-size: 15px; margin: 1.25rem 0 0.5rem; }
+    a { color: var(--accent-dark); }
+    code, .mono { font-family: var(--font-mono); word-break: break-all; }
+    .small { font-size: 12px; line-height: 1.5; }
+    .muted { color: var(--muted); }
+    .unknown { color: var(--unknown); font-style: italic; }
+    .num { text-align: right; }
+    section { margin-top: 0.5rem; }
+    sup a { text-decoration: none; }
+
+    /* Top hairline bar */
+    .topbar { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      border-bottom: 1px solid var(--line); padding-bottom: 0.6rem; margin-bottom: 1.25rem;
+      font-size: 12px; font-family: var(--font-mono); color: var(--muted); }
+
+    /* Hero card (§2.4 #1–#3) */
+    .hero-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+      padding: 16px; box-shadow: 0 1px 6px rgba(23, 21, 15, 0.08); }
+    .hero-card.hero-block { border-left: 4px solid var(--block); }
+    .hero-grid { display: grid; grid-template-columns: 340px 1fr; gap: 16px; align-items: start; }
+    .hero-gauge { text-align: center; }
+    .gauge-formula { font-size: 12px; color: var(--muted); margin: 0.4rem 0 0.2rem; }
+    .gauge-link { font-size: 12px; margin: 0; }
+    .hero-id .symbol { color: var(--muted); font-weight: 400; }
+    .mint-line { font-size: 13px; }
+    .verdict-sentence { font-size: 15px; }
+    .attest-line, .gaps-line, .hero-link { font-size: 12px; color: var(--muted); }
+    .pill { display: inline-block; text-transform: uppercase; font-size: 13px; font-weight: 700;
+      letter-spacing: 0.08em; padding: 0.25rem 0.7rem; border-radius: 999px; border: 1px solid; }
+    .verdict-PASS { background: var(--pass-bg); color: var(--pass); border-color: var(--pass); }
+    .verdict-CAUTION { background: var(--warn-bg); color: var(--caution); border-color: var(--caution); }
+    .verdict-BLOCK { background: var(--block-bg); color: var(--block); border-color: var(--block); }
+    .pill-green { background: var(--pass-bg); color: var(--pass); border-color: var(--pass); }
+    .pill-red { background: var(--block-bg); color: var(--block); border-color: var(--block); }
+    .pill-grey { background: var(--paper); color: var(--unknown); border-color: var(--unknown); }
+    .pill-amber { background: var(--warn-bg); color: var(--caution); border-color: var(--caution); }
+
+    /* KPI strip (§2.4 #1) */
+    .kpi-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 16px; }
+    .kpi { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--card); }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .kpi-value { font-family: var(--font-mono); font-size: 20px; margin: 0.15rem 0; overflow-wrap: anywhere; }
+    .kpi-unit { font-size: 12px; color: var(--muted); }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .up { color: var(--pass); } .down { color: var(--block); }
+
+    .badge { display: inline-block; padding: 0.2rem 0.6rem; border: 1px solid var(--muted);
+      border-radius: 4px; font-size: 0.85rem; }
+    .badge.stale { background: var(--warn-bg); }
+    .badge.demo { background: #dbeafe; }
+
+    /* Definition lists (§1, §5) */
+    dl.defs { display: grid; grid-template-columns: 220px 1fr; gap: 0.3rem 1rem; margin: 0; }
+    dl.defs dt { font-size: 13px; color: var(--muted); }
+    dl.defs dd { margin: 0; font-family: var(--font-mono); font-size: 13.5px; overflow-wrap: anywhere; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+    th, td { border: 1px solid var(--line); padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
+    th { background: var(--paper); }
+    td.mono, th.mono { font-family: var(--font-mono); }
+
+    /* Callouts */
+    .callout { border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: 0.75rem 0; }
+    .callout-block { background: var(--block-bg); border-color: var(--block); }
+    .callout-warn { background: var(--warn-bg); border-color: var(--caution); }
+    .callout-pass { background: var(--pass-bg); border-color: var(--pass); }
+    .callout h3, .callout p { margin-top: 0; } .callout p:last-child { margin-bottom: 0; }
+
+    /* Factor bars (§8) */
+    .factor-bar { display: inline-block; height: 10px; border-radius: 5px; vertical-align: middle;
+      margin-right: 0.4rem; min-width: 2px; }
+    .bar-green { background: var(--pass); } .bar-amber { background: var(--caution); }
+    .bar-red { background: var(--block); }
+
+    /* Holder bar (§4) */
+    .holder-bar { display: flex; width: 100%; height: 28px; border-radius: 6px; overflow: hidden;
+      border: 1px solid var(--line); margin: 0.5rem 0; }
+    .holder-seg { height: 100%; display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-family: var(--font-mono); color: #fff; white-space: nowrap; overflow: hidden; }
+    .holder-seg.light { color: var(--ink); }
+    .legend { font-size: 12px; color: var(--muted); }
+    .bignums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0.5rem 0; }
+    .bignum { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--card); }
+    .bignum .v { font-family: var(--font-mono); font-size: 28px; }
+    .bignum .l { font-size: 11px; text-transform: uppercase; color: var(--muted); }
+    .defs-box { border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px;
+      font-size: 12px; margin-top: 0.75rem; background: var(--card); }
+
+    /* Gap cards (§9) + side-by-side cards (§10) */
+    .gap-row { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px;
+      margin: 0.5rem 0; background: var(--card); }
+    .gap-row .where { font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
+    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: var(--card); }
+    .card h3 { margin-top: 0; }
+
+    /* Citations (§2.4 #15) */
+    .citations { list-style: none; padding: 0; }
+    .citations li { border-top: 1px solid var(--line); padding: 0.5rem 0; font-size: 12px; line-height: 1.5; }
+    .src-pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 0.1rem 0.45rem;
+      border-radius: 4px; color: #fff; }
+    .src-coingecko { background: var(--pass); }
+    .src-solana_rpc { background: var(--solana-purple); }
+    .src-jupiter { background: var(--caution); }
+    .src-other { background: var(--muted); }
+    .backlink { text-decoration: none; }
+
+    .chart { width: 100%; height: auto; display: block; }
+    .chart-box { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--card); }
+    .peer-row { display: grid; grid-template-columns: 180px 1fr 70px; gap: 8px; align-items: center;
+      margin: 0.3rem 0; font-size: 13px; }
+    .peer-track { height: 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; }
+    .peer-fill { height: 100%; background: var(--solana-purple); border-radius: 3px; }
+    .peer-row.subject .peer-fill { background: var(--accent-dark); }
+    .peer-row.subject { font-weight: 700; }
+    .peer-row.subject .peer-track { border: 2px solid var(--accent-dark); }
+
+    footer { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 0.75rem;
+      font-size: 12px; color: var(--muted); }
+
+    @media (max-width: 900px) {
+      .kpi-strip { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 640px) {
+      body { padding: 16px; }
+      .hero-grid, .duo, .bignums { grid-template-columns: 1fr; }
+      .hero-gauge { text-align: center; }
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      dl.defs { grid-template-columns: 1fr; }
+      dl.defs dt { margin-top: 0.4rem; }
+      .peer-row { grid-template-columns: 110px 1fr 60px; }
+    }
+    @media print {
+      body { background: #fff; max-width: 100%; }
+      .topbar, .no-print { display: none !important; }
+      .hero-card, .card, .kpi, .bignum, .gap-row { box-shadow: none; }
+      .citations a[href^="http"]::after { content: " (" attr(href) ")"; }
+      a { color: var(--ink); }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="topbar">
+    <span>Solana Long-Tail Watch Agent — Diligence Memo</span>
+    <span>Data by CoinGecko API · built {{ memo.built_at }}</span>
+  </div>
+
+  {% if memo.demo %}
+  <p><span class="badge demo">Cached demo data — built {{ memo.built_at }} from a real fetched snapshot ({{ memo.demo_snapshot_path }}). No live fetch was made for this render; figures may be stale.</span></p>
+  {% endif %}
+  {% if memo.cache_badge and (memo.cache_badge.stale or not memo.cache_badge.live) %}
+  <p><span class="badge stale">cached at {{ memo.cache_badge.cached_at }} — live data unavailable</span></p>
+  {% elif memo.cache_badge and memo.cache_badge.cached_at %}
+  <p><span class="badge">cached at {{ memo.cache_badge.cached_at }}</span></p>
+  {% endif %}
+
+  {% set hero_memo = memo %}{% set hero_gauge = gauge %}
+  {% include "partials/memo_hero.html" %}
+
+  <section>
+    <h2>Summary</h2>
+    <p>{{ memo.summary }}</p>
+    <p class="small muted">{{ memo.summary_kind }}</p>
+  </section>
+
+  <section id="s0">
+    <h2>§0 Verdict — {{ memo.verdict }}</h2>
+    <ol>
+      {% for reason in memo.verdict_reasons %}
+      <li>{{ reason.text }}
+        {% if reason.citation and reason.citation.n is defined %}<sup><a href="#cit-{{ reason.citation.n }}">[{{ reason.citation.n }}]</a></sup>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section id="s1">
+    <h2>§1 Identity</h2>
+    {% set idn = memo.identity %}
+    <dl class="defs">
+      <dt>Name</dt><dd>{{ idn.name or "— unknown" }}</dd>
+      <dt>Symbol</dt><dd>{{ idn.symbol or "— unknown" }}</dd>
+      <dt>Mint</dt><dd>{{ idn.mint }}</dd>
+      <dt>Chain</dt><dd>{{ idn.chain }}</dd>
+      <dt>CoinGecko coin id</dt><dd>{{ idn.coingecko_coin_id or "— unknown" }}</dd>
+      <dt>Decimals</dt><dd>{{ idn.decimals if idn.decimals is not none else "— unknown" }}</dd>
+      <dt>Categories</dt><dd>{{ idn.categories | join(", ") if idn.categories else "— unknown" }}</dd>
+      <dt>Top pool created at</dt><dd>{{ idn.top_pool_created_at or "— unknown" }}</dd>
+      <dt>Launchpad / graduation</dt><dd><span class="unknown">unknown — no launchpad or graduation field in token_info / top_pools</span></dd>
+      <dt>Developer address</dt><dd>{{ idn.developer_address or "— unknown" }}</dd>
+    </dl>
+  </section>
+
+  <section id="s2">
+    <h2>§2 Price &amp; liquidity</h2>
+    {% set pl = memo.price_liquidity %}
+    {% if pl.top_pools %}
+    <div class="table-wrap">
+    <table>
+      <tr><th>Pool</th><th>DEX</th><th class="num">Reserve (USD)</th><th class="num">24h volume (USD)</th><th class="num">24h change</th></tr>
+      {% for p in pl.top_pools %}
+      <tr>
+        <td>{{ p.name or p.address }}</td><td>{{ p.dex or "unknown" }}</td>
+        <td class="num">{% if p.reserve_usd is not none %}${{ "%.2f"|format(p.reserve_usd) }}{% else %}unknown{% endif %}</td>
+        <td class="num">{% if p.volume_24h_usd is not none %}${{ "%.2f"|format(p.volume_24h_usd) }}{% else %}unknown{% endif %}</td>
+        <td class="num">{% if p.price_change_24h_pct is not none %}{{ "%.2f"|format(p.price_change_24h_pct) }}%{% else %}unknown{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    </div>
+    {% else %}
+    <p><span class="unknown">No top pools returned — {{ pl.reason or "unknown" }}</span></p>
+    {% endif %}
+
+    <h3>Price chart — daily closes</h3>
+    <div class="chart-box">
+    {% if price_chart.insufficient %}
+      <svg class="chart" viewBox="0 0 800 180" role="img" aria-label="Insufficient price history">
+        <rect x="1" y="1" width="798" height="178" fill="none" stroke="var(--line)"/>
+        <text x="400" y="90" font-size="14" fill="var(--muted)" text-anchor="middle">Insufficient history — {{ price_chart.n_rows }} daily row(s); drawdown cannot be computed, not zero</text>
+      </svg>
+    {% else %}
+      <svg class="chart" viewBox="0 0 800 180" role="img" aria-label="Daily closing price, {{ price_chart.n_rows }} rows">
+        {% for g in price_chart.grid %}
+        <line x1="10" y1="{{ g.y }}" x2="790" y2="{{ g.y }}" stroke="var(--line)" stroke-width="1"/>
+        <text x="786" y="{{ g.y - 3 }}" font-size="11" fill="var(--muted)" text-anchor="end" font-family="var(--font-mono)">{{ g.label }}</text>
+        {% endfor %}
+        <line x1="10" y1="{{ price_chart.open_y }}" x2="790" y2="{{ price_chart.open_y }}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="5,4"/>
+        <text x="14" y="{{ price_chart.open_y - 4 }}" font-size="11" fill="var(--muted)" font-family="var(--font-mono)">{{ price_chart.open_label }}</text>
+        <path d="{{ price_chart.area }}" fill="var(--ink)" opacity="0.08"/>
+        <polyline points="{{ price_chart.points }}" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        <text x="{{ price_chart.max_label.x }}" y="{{ price_chart.max_label.y }}" font-size="11" fill="var(--ink)" font-family="var(--font-mono)">{{ price_chart.max_label.text }}</text>
+        <text x="{{ price_chart.min_label.x }}" y="{{ price_chart.min_label.y }}" font-size="11" fill="var(--ink)" font-family="var(--font-mono)">{{ price_chart.min_label.text }}</text>
+        <text x="10" y="174" font-size="11" fill="var(--muted)" font-family="var(--font-mono)">{{ price_chart.first_date }}</text>
+        <text x="790" y="174" font-size="11" fill="var(--muted)" text-anchor="end" font-family="var(--font-mono)">{{ price_chart.last_date }}</text>
+      </svg>
+    {% endif %}
+    </div>
+
+    <p>24h volume / reserve: {% if pl.volume_reserve_ratio is not none %}<strong>{{ "%.1f"|format(pl.volume_reserve_ratio) }}x</strong> (honest early trading rarely exceeds 3–5x){% else %}<span class="unknown">unknown</span>{% endif %}{% if cit_map.volume is defined %} <sup><a href="#cit-{{ cit_map.volume }}">[{{ cit_map.volume }}]</a></sup>{% endif %}</p>
+    <p>Reserve / FDV: {% if pl.total_reserve_usd is not none and pl.fdv_usd %}<strong>{{ "%.3f"|format(pl.total_reserve_usd / pl.fdv_usd) }}</strong> (below 0.10 = paper liquidity){% else %}<span class="unknown">unknown</span>{% endif %}{% if cit_map.reserve is defined %} <sup><a href="#cit-{{ cit_map.reserve }}">[{{ cit_map.reserve }}]</a></sup>{% endif %}</p>
+  </section>
+
+  <section id="s3">
+    <h2>§3 Security flags</h2>
+    {% set sec = memo.security %}
+    <div class="table-wrap">
+    <table>
+      <tr><th>Check</th><th>Result</th><th>Detail</th></tr>
+      <tr>
+        <td>Mint authority</td>
+        <td>{% if sec.mint_revoked is sameas true %}<span class="pill pill-green">Revoked</span>{% elif sec.mint_revoked is sameas false %}<span class="pill pill-red">Live</span>{% else %}<span class="pill pill-grey">unknown</span>{% endif %}</td>
+        <td>{% if sec.mint_authority is not none %}<code>{{ sec.mint_authority }}</code>{% else %}<span class="unknown">unknown — no mint_authority field in token_info</span>{% endif %}{% if cit_map.info is defined %} <sup><a href="#cit-{{ cit_map.info }}">[{{ cit_map.info }}]</a></sup>{% endif %}</td>
+      </tr>
+      <tr>
+        <td>Freeze authority</td>
+        <td>{% if sec.freeze_revoked is sameas true %}<span class="pill pill-green">Revoked</span>{% elif sec.freeze_revoked is sameas false %}<span class="pill pill-red">Live</span>{% else %}<span class="pill pill-grey">unknown</span>{% endif %}</td>
+        <td>{% if sec.freeze_authority is not none %}<code>{{ sec.freeze_authority }}</code>{% else %}<span class="unknown">unknown — no freeze_authority field in token_info</span>{% endif %}{% if cit_map.info is defined %} <sup><a href="#cit-{{ cit_map.info }}">[{{ cit_map.info }}]</a></sup>{% endif %}</td>
+      </tr>
+      <tr>
+        <td>RPC cross-check</td>
+        <td>{% if sec.authorities_agree is sameas true %}<span class="pill pill-green">Agree</span>{% elif sec.authorities_agree is sameas false %}<span class="pill pill-red">Disagree</span>{% else %}<span class="pill pill-grey">unknown</span>{% endif %}</td>
+        <td>RPC: mint {% if sec.rpc_mint_revoked is not none %}{% if sec.rpc_mint_revoked %}revoked{% else %}live{% endif %}{% else %}unknown{% endif %}, freeze {% if sec.rpc_freeze_revoked is not none %}{% if sec.rpc_freeze_revoked %}revoked{% else %}live{% endif %}{% else %}unknown{% endif %}{% if sec.authorities_agree is sameas false %} — <strong>CoinGecko and RPC DISAGREE</strong>{% endif %}{% if cit_map.rpc is defined %} <sup><a href="#cit-{{ cit_map.rpc }}">[{{ cit_map.rpc }}]</a></sup>{% endif %}</td>
+      </tr>
+      <tr>
+        <td>Token program</td>
+        <td>{% if sec.token_program == "spl-token" %}<span class="pill pill-green">SPL</span>{% elif sec.token_program == "token-2022" %}<span class="pill pill-amber">Token-2022</span>{% else %}<span class="pill pill-grey">unknown</span>{% endif %}</td>
+        <td>{{ sec.token_program or "unknown" }} (via Solana RPC). Token-2022 extensions: <span class="unknown">unknown — not checked</span> — never rendered "safe".{% if cit_map.rpc is defined %} <sup><a href="#cit-{{ cit_map.rpc }}">[{{ cit_map.rpc }}]</a></sup>{% endif %}</td>
+      </tr>
+      <tr>
+        <td>GT score</td>
+        <td>{% if sec.gt_score is not none %}<span class="pill {{ 'pill-green' if sec.gt_score >= 70 else ('pill-amber' if sec.gt_score >= 45 else 'pill-red') }}">{{ "%.1f"|format(sec.gt_score) }}</span>{% else %}<span class="pill pill-grey">unknown</span>{% endif %}</td>
+        <td>{% if sec.gt_score_details %}pool {{ sec.gt_score_details.pool }}, transaction {{ sec.gt_score_details.transaction }}, creation {{ sec.gt_score_details.creation }}, info {{ sec.gt_score_details.info }}, holders {{ sec.gt_score_details.holders }}{% else %}<span class="unknown">no GT breakdown returned</span>{% endif %}{% if cit_map.gt_score is defined %} <sup><a href="#cit-{{ cit_map.gt_score }}">[{{ cit_map.gt_score }}]</a></sup>{% endif %}</td>
+      </tr>
+      <tr>
+        <td>Honeypot</td>
+        <td>{% if sec.is_honeypot is sameas true %}<span class="pill pill-red">Yes</span>{% elif sec.is_honeypot is sameas false %}<span class="pill pill-green">No</span>{% else %}<span class="pill pill-grey">unknown</span>{% endif %}</td>
+        <td>{% if sec.is_honeypot is sameas true or sec.is_honeypot is sameas false %}{{ sec.is_honeypot }}{% else %}<span class="unknown">unknown — never rendered "safe" (is_honeypot is "unknown" even for BONK)</span>{% endif %}</td>
+      </tr>
+      <tr>
+        <td>Developer holding</td>
+        <td>{% if sec.developer_holding_percentage is not none %}<span class="pill {{ 'pill-red' if sec.developer_holding_percentage > 20 else 'pill-green' }}">{{ sec.developer_holding_percentage }}%</span>{% else %}<span class="pill pill-grey">unknown</span>{% endif %}</td>
+        <td>{% if sec.developer_address %}<code>{{ sec.developer_address }}</code>{% else %}<span class="unknown">developer address unknown</span>{% endif %}</td>
+      </tr>
+    </table>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>§4 Holders</h2>
+    {% set h = memo.holders %}
+    <div class="bignums">
+      <div class="bignum"><div class="l">Top-1 share</div><div class="v">{% if h.top_holder_share_pct is not none %}{{ "%.2f"|format(h.top_holder_share_pct) }}%{% else %}—{% endif %}</div></div>
+      <div class="bignum"><div class="l">Top-10 share</div><div class="v">{% if h.distribution.top_10_pct is not none %}{{ "%.2f"|format(h.distribution.top_10_pct) }}%{% else %}—{% endif %}</div></div>
+      <div class="bignum"><div class="l">Holders</div><div class="v">{% if h.count is not none %}{{ h.count }}{% else %}—{% endif %}</div></div>
+    </div>
+    {% if holder_bar %}
+    <div class="holder-bar" role="img" aria-label="Holder distribution: top-10 {{ holder_bar.segments[0].pct }} percent">
+      {% for s in holder_bar.segments %}
+      <div class="holder-seg{% if s.color == '#e3e0d6' %} light{% endif %}" style="width: {{ s.width }}%; background: {{ s.color }};">{% if s.show_label %}{{ s.label }} {{ s.pct }}%{% endif %}</div>
+      {% endfor %}
+    </div>
+    <p class="legend">{% for s in holder_bar.segments %}<span style="color: {{ s.color }};">■</span> {{ s.label }} {{ s.pct }}%{% if not loop.last %} · {% endif %}{% endfor %} (shares sum to {{ holder_bar.total_shown }}% of supply)</p>
+    {% else %}
+    <p><span class="unknown">Holder distribution unknown — token_info carries no distribution.</span></p>
+    {% endif %}
+    {% if h.top_holders %}
+    <div class="table-wrap">
+    <table>
+      <tr><th>Rank</th><th>Address / label</th><th class="num">Share</th><th class="num">Value (USD)</th><th>Inspect</th></tr>
+      {% for t in h.top_holders[:10] %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td><code>{{ t.address }}</code>{% if t.label %} ({{ t.label }}){% endif %}</td>
+        <td class="num">{% if t.percentage is not none %}{{ "%.2f"|format(t.percentage) }}%{% else %}unknown{% endif %}</td>
+        <td class="num">{% if t.value_usd is not none %}${{ "%.2f"|format(t.value_usd) }}{% else %}unknown{% endif %}</td>
+        <td><a href="https://solscan.io/account/{{ t.address }}">Solscan ↗</a></td>
+      </tr>
+      {% endfor %}
+    </table>
+    </div>
+    <p class="small muted">Showing the top {{ h.top_holders[:10] | length }} holders returned by the API; the raw holder response is in the snapshot (§10).</p>
+    {% endif %}
+    <p class="small muted">RPC getTokenLargestAccounts: {{ h.rpc_largest_accounts }}</p>
+    <div class="defs-box">
+      <strong>Holder definitions.</strong>
+      Top-10 % is of total mint supply. LP and burn addresses are not separated out in this data — the API returns the top holders by balance, labelled where known (e.g. "LP"). Addresses are not people: one person can control many addresses, and unobserved balances are not invented as an "other" holder.
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2>§5 Volatility &amp; drawdown</h2>
+    {% set v = memo.volatility %}
+    {% if v.insufficient_history %}
+    <p><span class="unknown">Insufficient history: only {{ v.n_rows }} daily OHLCV row(s) — drawdown and volatility cannot be computed, not zero.</span></p>
+    {% else %}
+    <dl class="defs">
+      <dt>Daily rows</dt><dd>{{ v.n_rows }}</dd>
+      <dt>Period return</dt><dd>{% if v.period_return_pct is not none %}{{ "%.2f"|format(v.period_return_pct) }}%{% else %}unknown{% endif %}</dd>
+      <dt>Max drawdown</dt><dd>{% if v.max_drawdown_pct is not none %}{{ "%.2f"|format(v.max_drawdown_pct) }}%{% else %}unknown{% endif %}</dd>
+      <dt>Mean daily return</dt><dd>{% if v.mean_daily_return_pct is not none %}{{ "%.2f"|format(v.mean_daily_return_pct) }}%{% else %}unknown{% endif %}</dd>
+      <dt>Daily-return std</dt><dd>{% if v.daily_vol_pct is not none %}{{ "%.2f"|format(v.daily_vol_pct) }}%{% else %}unknown{% endif %}</dd>
+      <dt>7-day change</dt><dd>{% if v.change_7d_pct is not none %}{{ "%.2f"|format(v.change_7d_pct) }}%{% else %}unknown{% endif %}</dd>
+      <dt>30-day change</dt><dd>{% if v.change_30d_pct is not none %}{{ "%.2f"|format(v.change_30d_pct) }}%{% else %}unknown{% endif %}</dd>
+    </dl>
+    {% endif %}
+    <p><strong>{{ v.correlation_sentence }}</strong>{% if cit_map.volatility is defined %} <sup><a href="#cit-{{ cit_map.volatility }}">[{{ cit_map.volatility }}]</a></sup>{% endif %}</p>
+    {% set wash_fires = ((v.anomalous_trades or 0) > 0) or (memo.price_liquidity.volume_reserve_ratio is not none and memo.price_liquidity.volume_reserve_ratio > 10) %}
+    {% if wash_fires %}
+    <div class="callout callout-warn"><p><strong>Wash / imbalance note:</strong> {{ v.wash_footnote }}{% if cit_map.wash is defined %} <sup><a href="#cit-{{ cit_map.wash }}">[{{ cit_map.wash }}]</a></sup>{% endif %}</p></div>
+    {% else %}
+    <p class="small">Wash / imbalance footnote: {{ v.wash_footnote }}</p>
+    {% endif %}
+  </section>
+
+  <section id="s6">
+    <h2>§6 Comparables</h2>
+    <p class="small muted">Curated same-category peers from config.json (algorithmic comparables are cut per design.md).</p>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Peer</th><th>Category</th><th class="num">Price (USD)</th><th class="num">FDV (USD)</th><th class="num">Reserve (USD)</th><th class="num">Reserve / FDV</th></tr>
+      {% for p in memo.comparables.peers %}
+      <tr>
+        <td>{% if p.mint %}<a href="/memo/{{ p.mint }}">{{ p.name }} ({{ p.symbol }})</a>{% else %}{{ p.name }} ({{ p.symbol }}){% endif %}{% if p.status == "unknown" %} <span class="unknown">(unknown — {{ p.reason }})</span>{% endif %}</td>
+        <td>{{ p.category }}</td>
+        <td class="num">{% if p.price_usd is not none %}${{ "%.8g"|format(p.price_usd) }}{% else %}unknown{% endif %}</td>
+        <td class="num">{% if p.fdv_usd is not none %}${{ "%.2f"|format(p.fdv_usd) }}{% else %}unknown{% endif %}</td>
+        <td class="num">{% if p.total_reserve_usd is not none %}${{ "%.2f"|format(p.total_reserve_usd) }}{% else %}unknown{% endif %}</td>
+        <td class="num">{% if p.reserve_fdv_ratio is not none %}{{ "%.3f"|format(p.reserve_fdv_ratio) }}{% else %}unknown{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    </div>
+    {% if peer_chart %}
+    <h3>Reserve / FDV vs peers</h3>
+    {% for r in peer_chart.rows %}
+    <div class="peer-row{% if r.is_subject %} subject{% endif %}">
+      <span>{{ r.name }}{% if r.symbol %} ({{ r.symbol }}){% endif %}{% if r.is_subject %} ← subject{% endif %}</span>
+      <span class="peer-track"><span class="peer-fill" style="display: block; width: {{ r.width }}%;"></span></span>
+      <span class="num mono">{{ r.ratio_str }}</span>
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% set subj_ratio = (memo.price_liquidity.total_reserve_usd / memo.price_liquidity.fdv_usd) if (memo.price_liquidity.total_reserve_usd is not none and memo.price_liquidity.fdv_usd) else none %}
+    {% set pmed = memo.comparables.peer_median_reserve_fdv_ratio %}
+    <p>Peer median reserve/FDV: {% if pmed is not none %}{{ "%.4f"|format(pmed) }}{% else %}<span class="unknown">unknown</span>{% endif %}.
+    {% if subj_ratio is not none and pmed is not none %}Subject reserve/FDV {{ "%.3f"|format(subj_ratio) }} vs peer median {{ "%.3f"|format(pmed) }} — the subject is <strong>{{ "above" if subj_ratio > pmed else "below" }}</strong> its peers.{% endif %}</p>
+  </section>
+
+  <section id="s7">
+    <h2>§7 Execution gate (Jupiter)</h2>
+    {% set g = memo.execution_gate %}
+    {% if g.exit_trap %}
+    <div class="callout callout-block">
+      <h3>EXIT TRAP DETECTED{% if g.exit_trap_sizes_usd %} at ${{ g.exit_trap_sizes_usd | join(", $") }}{% endif %}</h3>
+      <p>Sell impact reaches {{ "%.3f"|format(g.max_sell_impact_pct) }}% while buy impact stays far lower at the same size — exiting a position is materially harder than entering one. Verdict capped at CAUTION/BLOCK by this flag alone (§8).</p>
+    </div>
+    {% else %}
+    <p class="callout callout-pass">No exit trap: worst sell impact {{ "%.3f"|format(g.max_sell_impact_pct) if g.max_sell_impact_pct is not none else "unknown" }}% vs buy {{ "%.3f"|format(gate_summary.buy_at_max) if gate_summary.buy_at_max is not none else "unknown" }}% at ${{ "%.0f"|format(gate_summary.max_size) if gate_summary.max_size is not none else "—" }}.</p>
+    {% endif %}
+    {% if g.sizes %}
+    <div class="table-wrap">
+    <table>
+      <tr><th>Size (USD)</th><th class="num">Buy impact</th><th class="num">Sell impact</th><th class="num">Buy−Sell gap</th><th>Route</th></tr>
+      {% for size, q in g.sizes.items() %}
+      <tr>
+        <td>${{ size }}</td>
+        <td class="num">{% if q.buy.priceImpactPct is defined %}{{ "%.3f"|format(q.buy.priceImpactPct) }}%{% else %}<span class="unknown">error: {{ q.buy.error }}</span>{% endif %}</td>
+        <td class="num">{% if q.sell.priceImpactPct is defined %}{{ "%.3f"|format(q.sell.priceImpactPct) }}%{% else %}<span class="unknown">error: {{ q.sell.error }}</span>{% endif %}</td>
+        <td class="num">{% if q.buy.priceImpactPct is defined and q.sell.priceImpactPct is defined %}{{ "%.3f"|format(q.sell.priceImpactPct - q.buy.priceImpactPct) }}pp{% else %}unknown{% endif %}</td>
+        <td>{{ (q.buy.route | join(", ")) if q.buy.route is defined else "—" }}{% if q.sell.route is defined and q.sell.route %} / sell: {{ q.sell.route | join(", ") }}{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    </div>
+    <p class="small muted">Exit Trap rule: sell impact ≥ {{ g.thresholds.exit_trap_min_sell_impact_pct if g.thresholds else 1.0 }}% and ≥ {{ g.thresholds.exit_trap_ratio if g.thresholds else 5.0 }}x buy impact at the same size.{% if cit_map.gate is defined %} <sup><a href="#cit-{{ cit_map.gate }}">[{{ cit_map.gate }}]</a></sup>{% endif %}</p>
+    {% if slope_chart and (slope_chart.buy_points or slope_chart.sell_points) %}
+    <h3>Buy vs sell impact by size</h3>
+    <div class="chart-box">
+      <svg class="chart" viewBox="0 0 800 160" role="img" aria-label="Buy versus sell price impact by quote size">
+        <line x1="60" y1="{{ slope_chart.baseline_y }}" x2="780" y2="{{ slope_chart.baseline_y }}" stroke="var(--line)"/>
+        <text x="60" y="12" font-size="11" fill="var(--muted)" font-family="var(--font-mono)">impact {{ slope_chart.top_label }}</text>
+        {% if slope_chart.buy_points %}<polyline points="{{ slope_chart.buy_points }}" fill="none" stroke="#0d9e6a" stroke-width="2"/>{% endif %}
+        {% if slope_chart.sell_points %}<polyline points="{{ slope_chart.sell_points }}" fill="none" stroke="#b91c1c" stroke-width="2"/>{% endif %}
+        {% for d in slope_chart.buy_dots %}<circle cx="{{ d.x }}" cy="{{ d.y }}" r="3.5" fill="#0d9e6a"><title>{{ d.label }}</title></circle>{% endfor %}
+        {% for d in slope_chart.sell_dots %}<circle cx="{{ d.x }}" cy="{{ d.y }}" r="3.5" fill="#b91c1c"><title>{{ d.label }}</title></circle>{% endfor %}
+        {% for t in slope_chart.x_ticks %}<text x="{{ t.x }}" y="154" font-size="11" fill="var(--muted)" text-anchor="middle" font-family="var(--font-mono)">{{ t.label }}</text>{% endfor %}
+        <text x="780" y="30" font-size="11" fill="#0d9e6a" text-anchor="end" font-family="var(--font-mono)">— buy</text>
+        <text x="780" y="46" font-size="11" fill="#b91c1c" text-anchor="end" font-family="var(--font-mono)">— sell</text>
+      </svg>
+    </div>
+    {% endif %}
+    {% else %}
+    <p><span class="unknown">Jupiter quotes unknown — {{ g.reason or "gate data missing" }}</span></p>
+    {% endif %}
+  </section>
+
+  <section id="s8">
+    <h2>§8 Risk score</h2>
+    {% set r = memo.risk %}
+    <p><span class="pill verdict-{{ r.verdict }}">{{ r.verdict }}</span> <strong style="font-family: var(--font-mono); font-size: 20px;">{{ r.score }}/100</strong> ({{ r.label }})</p>
+    <p class="small muted"><code>{{ r.formula }}</code></p>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Factor</th><th class="num">Weight</th><th class="num">Score</th><th class="num">Contribution</th><th>Note</th></tr>
+      {% for name, f in r.factors.items() %}
+      <tr>
+        <td>{{ name.replace("_", " ") }}{% if f.unknown %} (unknown){% endif %}</td>
+        <td class="num">{{ f.weight }}</td>
+        <td class="num"><span class="factor-bar {{ 'bar-green' if f.score >= 70 else ('bar-amber' if f.score >= 45 else 'bar-red') }}" style="width: {{ f.score }}px;"></span>{{ f.score }}</td>
+        <td class="num">{{ f.contribution }}</td>
+        <td>{{ f.note }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    </div>
+    <p>Verdict bands: PASS {{ r.bands.PASS }} · CAUTION {{ r.bands.CAUTION }} · BLOCK {{ r.bands.BLOCK }}.</p>
+    <p>{{ r.exit_trap_override }}</p>
+    <p>Reproduce this score: every figure above is cited in the <a href="#citations">Citations</a> and reproducible from the raw snapshot — {% if snapshot_url %}<a href="/{{ snapshot_url }}">{{ snapshot_url }}</a>{% else %}<span class="unknown">snapshot unavailable</span>{% endif %} — using the formula above.</p>
+  </section>
+
+  <section id="s9">
+    <h2>§9 Data gaps ({{ memo.data_gaps | length }})</h2>
+    {% if memo.data_gaps %}
+      {% for gap in memo.data_gaps %}
+      <div class="gap-row">
+        <div class="where">{{ gap.section }} — {{ gap.field }}</div>
+        <div>{{ gap.reason }}</div>
+      </div>
+      {% endfor %}
+    {% else %}
+    <p>No known data gaps.</p>
+    {% endif %}
+  </section>
+
+  <section id="s10">
+    <h2>§10 Snapshot &amp; attestation</h2>
+    <div class="duo">
+      <div class="card">
+        <h3>Snapshot</h3>
+        {% if snapshot_url %}
+        <p>Raw fetch JSON: <a href="/{{ snapshot_url }}"><code>{{ snapshot_url }}</code></a> (keys stripped; every figure in this memo is reproducible from it).</p>
+        {% else %}
+        <p>Raw fetch JSON: <span class="unknown">unknown — snapshot write failed</span></p>
+        {% endif %}
+        {% if latency_by_source %}
+        <p class="small">Fetch latency per source (slowest call): {% for src, ms in latency_by_source.items() %}<code>{{ src }} {{ ms }} ms</code>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+        {% else %}
+        <p class="small muted">No fetch latency recorded for this memo (built before latency was measured).</p>
+        {% endif %}
+      </div>
+      <div class="card">
+        <h3>Attestation</h3>
+        {% set astatus = memo.attestation.status if memo.attestation else "pending funding" %}
+        <p>Status: <span class="pill {{ 'pill-green' if astatus == 'SIGNED' else ('pill-amber' if astatus == 'DRY-RUN' or astatus == 'dry-run' else 'pill-grey') }}">{{ 'SIGNED' if astatus == 'SIGNED' else ('DRY-RUN' if astatus in ('DRY-RUN', 'dry-run') else 'PENDING FUNDING') }}</span></p>
+        <p class="small">Memo SHA-256: {% if memo_sha256 %}<code>{{ memo_sha256[:16] }}…{{ memo_sha256[-16:] }}</code>{% else %}<span class="unknown">unknown</span>{% endif %}</p>
+        {% if memo.attestation and memo.attestation.explorer_url %}
+        <p class="small"><a href="{{ memo.attestation.explorer_url }}">Explorer ↗</a></p>
+        {% else %}
+        <p class="small muted">{{ memo.attestation.note if memo.attestation else "Agent-signed SPL Memo attestation needs keypair funding approval — no tx faked." }}</p>
+        {% endif %}
+        {% if agent_pubkey %}<p class="small">Agent pubkey: <code>{{ agent_pubkey }}</code></p>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section id="citations">
+    <h2>Citations</h2>
+    {% if citations %}
+    <ol class="citations">
+      {% for c in citations %}
+      <li id="cit-{{ c.n }}">
+        <a class="backlink" href="#top" title="back to top">↑</a>
+        <span class="src-pill src-{{ c.source if c.source in ('coingecko', 'solana_rpc', 'jupiter') else 'other' }}">{{ c.source }}</span>
+        <code>{{ c.endpoint }}</code> · <code>{{ c.field }}</code>
+        {% if c.value is defined %} · value <code>{{ c.value }}</code>{% endif %}
+        · fetched {{ c.fetched_at }} (UTC)
+        {% if c.elapsed_ms is defined %} · {{ c.elapsed_ms }} ms{% endif %}
+        {% if c.cached %} · cached at {{ c.cached_at }}{% endif %}
+        {% if c.error %} · ERROR: {{ c.error }}{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p>No citations.</p>
+    {% endif %}
+  </section>
+
+  <footer>
+    <p>Data by CoinGecko API &middot; On-chain data by GeckoTerminal &middot; On-chain data: Solana RPC &middot; Quotes: Jupiter</p>
+    <p>Solana Long-Tail Watch Agent — scores and verdicts are our computation, reproducible from the snapshot in §10. Not financial advice.</p>
+  </footer>
+</body>
+</html>

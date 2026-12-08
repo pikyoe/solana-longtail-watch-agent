@@ -1,0 +1,94 @@
+{# Memo hero partial — ONE partial, two pages (memo.html + landing.html).
+   Expects: hero_memo (memo dict), hero_gauge (gauge_context dict),
+   optional gauge_width (default 200), optional hero_link (URL for the
+   "Read the full memo" link, landing only). No JS. #}
+{% set hm = hero_memo %}
+{% set hg = hero_gauge %}
+{% set gw = gauge_width | default(200) %}
+{% set show_cits = not hero_compact %}
+<div class="hero-card{% if hm.verdict == 'BLOCK' %} hero-block{% endif %}">
+  <div class="hero-grid">
+    <div class="hero-gauge">
+      <svg width="{{ gw }}" height="{{ (gw * 0.6) | int }}" viewBox="0 0 200 120" role="img"
+           aria-label="Risk score {{ hg.score if hg.score is not none else 'unknown' }} out of 100, verdict {{ hm.verdict }}">
+        <path d="M 20,105 A 80,80 0 0 1 180,105" fill="none" stroke="var(--line)"
+              stroke-width="14" stroke-linecap="round"/>
+        {% if not hg.unknown %}
+        <path d="M 20,105 A 80,80 0 0 1 180,105" fill="none" stroke="{{ hg.color }}"
+              stroke-width="14" stroke-linecap="round"
+              stroke-dasharray="{{ hg.dash }} {{ hg.arc_len }}"/>
+        {% endif %}
+        {% for t in hg.ticks %}
+        <line x1="{{ t.x1 }}" y1="{{ t.y1 }}" x2="{{ t.x2 }}" y2="{{ t.y2 }}"
+              stroke="var(--muted)" stroke-width="2"/>
+        <text x="{{ t.x2 }}" y="{{ t.y2 - 4 }}" font-size="9" fill="var(--muted)"
+              text-anchor="middle" font-family="var(--font-mono)">{{ t.label }}</text>
+        {% endfor %}
+        {% if hg.unknown %}
+        <text x="100" y="86" font-size="26" font-weight="700" fill="var(--unknown)"
+              text-anchor="middle" font-family="var(--font-mono)">unknown</text>
+        {% else %}
+        <text x="100" y="86" font-size="34" font-weight="700" fill="var(--ink)"
+              text-anchor="middle" font-family="var(--font-mono)">{{ hg.score }}</text>
+        <text x="100" y="100" font-size="13" fill="var(--muted)"
+              text-anchor="middle" font-family="var(--font-mono)">/100 · {{ hm.verdict }}</text>
+        {% endif %}
+      </svg>
+      <p class="gauge-formula"><code>{{ (hm.risk.formula if hm.risk and hm.risk.formula else '') }}</code></p>
+      {% if not hero_compact %}<p class="gauge-link"><a href="#s8">How the score is built ↓ §8</a></p>{% endif %}
+    </div>
+    <div class="hero-id">
+      <h1>{{ hm.name or "Unknown token" }}{% if hm.symbol %} <span class="symbol">({{ hm.symbol }})</span>{% endif %}</h1>
+      <p class="mint-line">Mint: <code>{{ hm.mint }}</code><br>Chain: Solana
+        {% if hm.identity and hm.identity.top_pool_created_at %} · Top pool created {{ hm.identity.top_pool_created_at }}{% endif %}</p>
+      <p><span class="pill verdict-{{ hm.verdict }}">{{ hm.verdict }}</span></p>
+      {% if hm.verdict_reasons and hm.verdict_reasons[0] %}
+      <p class="verdict-sentence">{{ hm.verdict_reasons[0].text }}
+        {% if show_cits and hm.verdict_reasons[0].citation and hm.verdict_reasons[0].citation.n is defined %}<sup><a href="#cit-{{ hm.verdict_reasons[0].citation.n }}">[{{ hm.verdict_reasons[0].citation.n }}]</a></sup>{% endif %}</p>
+      {% endif %}
+      <p class="attest-line">Attestation: {{ hm.attestation.status if hm.attestation else "pending funding" }}
+        {% if hm.attestation and hm.attestation.explorer_url %}· <a href="{{ hm.attestation.explorer_url }}">Explorer ↗</a>
+        {% else %}· no transaction faked{% endif %}</p>
+      {% if hm.data_gaps and not hero_compact %}
+      <p class="gaps-line"><a href="#s9">{{ hm.data_gaps | length }} known gap{{ 's' if hm.data_gaps | length != 1 else '' }} — see §9</a></p>
+      {% endif %}
+      {% if hero_link %}<p class="hero-link"><a href="{{ hero_link }}">Read the full memo →</a></p>{% endif %}
+    </div>
+  </div>
+  {% set pl = hm.price_liquidity %}
+  {% set sec = hm.security %}
+  {% set h = hm.holders %}
+  {% set cmap = hm.cit_map or {} %}
+  <div class="kpi-strip">
+    <div class="kpi">
+      <div class="kpi-label">Price (USD)</div>
+      <div class="kpi-value">{% if pl.price_usd is not none %}${{ "%.8g"|format(pl.price_usd) }}{% else %}—{% endif %}</div>
+      <div class="kpi-sub">{% if pl.price_change_24h_pct is not none %}<span class="{{ 'up' if pl.price_change_24h_pct >= 0 else 'down' }}">{{ "%.2f"|format(pl.price_change_24h_pct) }}% 24h</span>{% else %}24h change unknown{% endif %}{% if show_cits and cmap.price is defined %} <sup><a href="#cit-{{ cmap.price }}">[{{ cmap.price }}]</a></sup>{% endif %}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Liquidity / reserve</div>
+      <div class="kpi-value">{% if pl.total_reserve_usd is not none %}${{ "%.0f"|format(pl.total_reserve_usd) }}{% else %}—{% endif %}</div>
+      <div class="kpi-sub">total reserve{% if show_cits and cmap.reserve is defined %} <sup><a href="#cit-{{ cmap.reserve }}">[{{ cmap.reserve }}]</a></sup>{% endif %}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">24h volume</div>
+      <div class="kpi-value">{% if pl.volume_24h_usd is not none %}${{ "%.0f"|format(pl.volume_24h_usd) }}{% else %}—{% endif %}</div>
+      <div class="kpi-sub">USD, 24h{% if show_cits and cmap.volume is defined %} <sup><a href="#cit-{{ cmap.volume }}">[{{ cmap.volume }}]</a></sup>{% endif %}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">FDV</div>
+      <div class="kpi-value">{% if pl.fdv_usd is not none %}${{ "%.0f"|format(pl.fdv_usd) }}{% else %}—{% endif %}</div>
+      <div class="kpi-sub">fully diluted{% if show_cits and cmap.fdv is defined %} <sup><a href="#cit-{{ cmap.fdv }}">[{{ cmap.fdv }}]</a></sup>{% endif %}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">GT score</div>
+      <div class="kpi-value">{% if sec.gt_score is not none %}{{ "%.1f"|format(sec.gt_score) }}<span class="kpi-unit">/100</span>{% else %}unknown{% endif %}</div>
+      <div class="kpi-sub">GeckoTerminal{% if show_cits and cmap.gt_score is defined %} <sup><a href="#cit-{{ cmap.gt_score }}">[{{ cmap.gt_score }}]</a></sup>{% endif %}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Holders</div>
+      <div class="kpi-value">{% if h.count is not none %}{{ h.count }}{% else %}—{% endif %}</div>
+      <div class="kpi-sub">count{% if show_cits and cmap.holders is defined %} <sup><a href="#cit-{{ cmap.holders }}">[{{ cmap.holders }}]</a></sup>{% endif %}</div>
+    </div>
+  </div>
+</div>

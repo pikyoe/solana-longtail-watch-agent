@@ -1,0 +1,73 @@
+{
+  "body": {
+    "exit_trap": false,
+    "exit_trap_sizes": [],
+    "fetched_at": "2026-12-08T20:57:59.180356Z",
+    "mint": "BrX94XC9jhptyZZJquKMjF8p2pDZeDn1NoQvUf5CFRtV",
+    "sizes": {
+      "100.0": {
+        "buy": {
+          "fetched_at": "2026-12-08T20:57:51.953830Z",
+          "inAmount": 1667778519,
+          "outAmount": 232781698538,
+          "priceImpactPct": 0.5939825223656164,
+          "route": [
+            "Pump.fun Amm"
+          ],
+          "side": "buy",
+          "size_usd": 100.0,
+          "source": "jupiter"
+        },
+        "sell": {
+          "error": "Jupiter quote failed: HTTP 400 (BrX94XC9->So111111 amount=253321509903131)",
+          "side": "sell",
+          "size_usd": 100.0
+        }
+      },
+      "500.0": {
+        "buy": {
+          "fetched_at": "2026-12-08T20:57:54.737716Z",
+          "inAmount": 8338892595,
+          "outAmount": 232781698650,
+          "priceImpactPct": 0.918798576186478,
+          "route": [
+            "Pump.fun Amm"
+          ],
+          "side": "buy",
+          "size_usd": 500.0,
+          "source": "jupiter"
+        },
+        "sell": {
+          "error": "Jupiter quote failed: HTTP 400 (BrX94XC9->So111111 amount=1266607549515655)",
+          "side": "sell",
+          "size_usd": 500.0
+        }
+      },
+      "2000.0": {
+        "buy": {
+          "fetched_at": "2026-12-08T20:57:57.651650Z",
+          "inAmount": 33355570380,
+          "outAmount": 232781698671,
+          "priceImpactPct": 0.9796995311186018,
+          "route": [
+            "Pump.fun Amm"
+          ],
+          "side": "buy",
+          "size_usd": 2000.0,
+          "source": "jupiter"
+        },
+        "sell": {
+          "error": "Jupiter quote failed: HTTP 400 (BrX94XC9->So111111 amount=5066430198062622)",
+          "side": "sell",
+          "size_usd": 2000.0
+        }
+      }
+    },
+    "source": "jupiter",
+    "thresholds": {
+      "exit_trap_min_sell_impact_pct": 1.0,
+      "exit_trap_ratio": 5.0
+    }
+  },
+  "endpoint": "https://lite-api.jup.ag/swap/v1/quote"
+}

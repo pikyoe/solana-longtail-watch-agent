@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+typer
+jinja2
+httpx
+python-dotenv
+solana
+solders
+requests
