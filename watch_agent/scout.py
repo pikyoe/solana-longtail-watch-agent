@@ -279,6 +279,16 @@ def run_scout(*, config: dict | None = None,
             screened_out.append({**pool, "screened_out_reasons": [f"GT score {gt:.1f} < min {min_gt:g} (checked in memo)"]})
             continue
         risk = memo.get("risk") or {}
+        # The loop is discover → diligence → watch → alert (design.md):
+        # a flagged token must enter the watch state, otherwise `agent
+        # watch` only ever re-checks tokens added by hand (--watch) and
+        # the alert leg never fires for scouted tokens. A state-write
+        # failure must not kill the scout run.
+        try:
+            from .watch import add_to_watch
+            add_to_watch(pool["mint"], memo)
+        except Exception:  # noqa: BLE001 - watch enrolment is best-effort here
+            pass
         flagged.append({
             "mint": pool["mint"],
             "pool_address": pool["pool_address"],

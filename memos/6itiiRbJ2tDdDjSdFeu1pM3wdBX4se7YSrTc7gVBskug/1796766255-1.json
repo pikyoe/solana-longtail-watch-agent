@@ -1,0 +1,876 @@
+{
+  "generated_at": "2026-12-08T21:44:15.561968Z",
+  "generator": "watch_agent.memo.build_memo",
+  "memo": {
+    "attestation": {
+      "note": "Agent-signed SPL Memo attestation needs keypair funding approval (design.md Risks \u00a79) \u2014 no tx faked.",
+      "status": "pending funding"
+    },
+    "built_at": "2026-12-08T21:44:15.561968Z",
+    "cache_badge": {
+      "cached_at": "2026-12-08T21:43:25.988583Z",
+      "live": true,
+      "stale": false
+    },
+    "cit_map": {
+      "fdv": 2,
+      "gate": 13,
+      "gt_score": 1,
+      "holders": 4,
+      "info": 1,
+      "price": 2,
+      "reserve": 2,
+      "rpc": 3,
+      "sol_ohlcv": 6,
+      "token_data": 2,
+      "top_holders": 4,
+      "volatility": 5,
+      "volume": 2,
+      "wash": 7
+    },
+    "citations": [
+      {
+        "cached": false,
+        "elapsed_ms": 4214,
+        "endpoint": "/onchain/networks/solana/tokens/6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug/info",
+        "fetched_at": "2026-12-08T21:44:06.093028Z",
+        "field": "data.attributes",
+        "live": true,
+        "n": 1,
+        "source": "coingecko",
+        "value": "GT 79.0"
+      },
+      {
+        "cached": false,
+        "elapsed_ms": 4578,
+        "endpoint": "/onchain/networks/solana/tokens/6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug?include=top_pools",
+        "fetched_at": "2026-12-08T21:44:06.457133Z",
+        "field": "data.attributes",
+        "live": true,
+        "n": 2,
+        "source": "coingecko",
+        "value": "$1.98e-04"
+      },
+      {
+        "available": true,
+        "elapsed_ms": 4098,
+        "endpoint": "solana-rpc/getAccountInfo",
+        "fetched_at": "2026-12-08T21:44:05.982715Z",
+        "field": "result.value.data.parsed.info",
+        "n": 3,
+        "source": "solana_rpc",
+        "value": "spl-token"
+      },
+      {
+        "cached": false,
+        "elapsed_ms": 4572,
+        "endpoint": "/onchain/networks/solana/tokens/6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug/top_holders",
+        "fetched_at": "2026-12-08T21:44:06.452308Z",
+        "field": "data.attributes.holders",
+        "live": true,
+        "n": 4,
+        "source": "coingecko",
+        "value": "top-10 87.28%"
+      },
+      {
+        "cached": false,
+        "elapsed_ms": 4396,
+        "endpoint": "/onchain/networks/solana/tokens/6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug/ohlcv/day?limit=30",
+        "fetched_at": "2026-12-08T21:44:06.275817Z",
+        "field": "data.attributes.ohlcv_list",
+        "live": true,
+        "n": 5,
+        "source": "coingecko",
+        "value": "$1.99e-04"
+      },
+      {
+        "cached": true,
+        "cached_at": "2026-12-08T21:43:13.391249Z",
+        "elapsed_ms": 0,
+        "endpoint": "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/ohlcv/day?limit=30",
+        "fetched_at": "2026-12-08T21:44:01.884847Z",
+        "field": "data.attributes.ohlcv_list",
+        "live": true,
+        "n": 6,
+        "source": "coingecko",
+        "value": "$59.93"
+      },
+      {
+        "cached": false,
+        "elapsed_ms": 5640,
+        "endpoint": "/onchain/networks/solana/tokens/6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug/trades",
+        "fetched_at": "2026-12-08T21:44:07.521397Z",
+        "field": "data",
+        "live": true,
+        "n": 7,
+        "source": "coingecko",
+        "value": "0 anomalous / 300 sampled"
+      },
+      {
+        "cached": true,
+        "cached_at": "2026-12-08T21:43:25.632308Z",
+        "elapsed_ms": 0,
+        "endpoint": "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112?include=top_pools",
+        "fetched_at": "2026-12-08T21:44:15.561342Z",
+        "field": "data.attributes",
+        "live": true,
+        "n": 8,
+        "source": "coingecko",
+        "value": "$1.98e-04"
+      },
+      {
+        "cached": true,
+        "cached_at": "2026-12-08T21:43:25.585659Z",
+        "elapsed_ms": 0,
+        "endpoint": "/onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v?include=top_pools",
+        "fetched_at": "2026-12-08T21:44:15.561466Z",
+        "field": "data.attributes",
+        "live": true,
+        "n": 9,
+        "source": "coingecko",
+        "value": "$1.98e-04"
+      },
+      {
+        "cached": true,
+        "cached_at": "2026-12-08T21:43:25.344204Z",
+        "elapsed_ms": 0,
+        "endpoint": "/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?include=top_pools",
+        "fetched_at": "2026-12-08T21:44:15.561488Z",
+        "field": "data.attributes",
+        "live": true,
+        "n": 10,
+        "source": "coingecko",
+        "value": "$1.98e-04"
+      },
+      {
+        "cached": true,
+        "cached_at": "2026-12-08T21:43:25.922535Z",
+        "elapsed_ms": 0,
+        "endpoint": "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN?include=top_pools",
+        "fetched_at": "2026-12-08T21:44:15.561685Z",
+        "field": "data.attributes",
+        "live": true,
+        "n": 11,
+        "source": "coingecko",
+        "value": "$1.98e-04"
+      },
+      {
+        "cached": true,
+        "cached_at": "2026-12-08T21:43:25.988583Z",
+        "elapsed_ms": 0,
+        "endpoint": "/onchain/networks/solana/tokens/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R?include=top_pools",
+        "fetched_at": "2026-12-08T21:44:15.561726Z",
+        "field": "data.attributes",
+        "live": true,
+        "n": 12,
+        "source": "coingecko",
+        "value": "$1.98e-04"
+      },
+      {
+        "elapsed_ms": 13672,
+        "endpoint": "https://lite-api.jup.ag/swap/v1/quote",
+        "fetched_at": "2026-12-08T21:44:15.558741Z",
+        "field": "priceImpactPct",
+        "n": 13,
+        "source": "jupiter",
+        "value": "worst sell 0.034%"
+      }
+    ],
+    "comparables": {
+      "peer_median_reserve_fdv_ratio": 0.010168782493622802,
+      "peers": [
+        {
+          "category": "layer-1 / base asset",
+          "citations": [
+            {
+              "cached": true,
+              "cached_at": "2026-12-08T21:43:25.632308Z",
+              "elapsed_ms": 0,
+              "endpoint": "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112?include=top_pools",
+              "fetched_at": "2026-12-08T21:44:15.561342Z",
+              "field": "data.attributes",
+              "live": true,
+              "n": 8,
+              "source": "coingecko",
+              "value": "$1.98e-04"
+            }
+          ],
+          "fdv_usd": 830240272.16433,
+          "mint": "So11111111111111111111111111111111111111112",
+          "name": "Wrapped SOL",
+          "price_usd": 59.9310127481,
+          "reserve_fdv_ratio": 19.335340293013825,
+          "status": "ok",
+          "symbol": "SOL",
+          "total_reserve_usd": 16052978187.261734
+        },
+        {
+          "category": "stablecoin",
+          "citations": [
+            {
+              "cached": true,
+              "cached_at": "2026-12-08T21:43:25.585659Z",
+              "elapsed_ms": 0,
+              "endpoint": "/onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v?include=top_pools",
+              "fetched_at": "2026-12-08T21:44:15.561466Z",
+              "field": "data.attributes",
+              "live": true,
+              "n": 9,
+              "source": "coingecko",
+              "value": "$1.98e-04"
+            }
+          ],
+          "fdv_usd": 8606347854.82767,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "name": "USD Coin",
+          "price_usd": 1.000112836,
+          "reserve_fdv_ratio": 0.03476496826650269,
+          "status": "ok",
+          "symbol": "USDC",
+          "total_reserve_usd": 299199410.0635674
+        },
+        {
+          "category": "meme",
+          "citations": [
+            {
+              "cached": true,
+              "cached_at": "2026-12-08T21:43:25.344204Z",
+              "elapsed_ms": 0,
+              "endpoint": "/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?include=top_pools",
+              "fetched_at": "2026-12-08T21:44:15.561488Z",
+              "field": "data.attributes",
+              "live": true,
+              "n": 10,
+              "source": "coingecko",
+              "value": "$1.98e-04"
+            }
+          ],
+          "fdv_usd": 166916914.01111,
+          "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+          "name": "Bonk",
+          "price_usd": 1.896906798e-06,
+          "reserve_fdv_ratio": 0.007816189113710865,
+          "status": "ok",
+          "symbol": "BONK",
+          "total_reserve_usd": 1304654.1661878505
+        },
+        {
+          "category": "defi / dex aggregator",
+          "citations": [
+            {
+              "cached": true,
+              "cached_at": "2026-12-08T21:43:25.922535Z",
+              "elapsed_ms": 0,
+              "endpoint": "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN?include=top_pools",
+              "fetched_at": "2026-12-08T21:44:15.561685Z",
+              "field": "data.attributes",
+              "live": true,
+              "n": 11,
+              "source": "coingecko",
+              "value": "$1.98e-04"
+            }
+          ],
+          "fdv_usd": 1376204655.09459,
+          "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+          "name": "Jupiter",
+          "price_usd": 0.2005694947,
+          "reserve_fdv_ratio": 0.0022918040126785697,
+          "status": "ok",
+          "symbol": "JUP",
+          "total_reserve_usd": 3153991.350812708
+        },
+        {
+          "category": "defi / dex",
+          "citations": [
+            {
+              "cached": true,
+              "cached_at": "2026-12-08T21:43:25.988583Z",
+              "elapsed_ms": 0,
+              "endpoint": "/onchain/networks/solana/tokens/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R?include=top_pools",
+              "fetched_at": "2026-12-08T21:44:15.561726Z",
+              "field": "data.attributes",
+              "live": true,
+              "n": 12,
+              "source": "coingecko",
+              "value": "$1.98e-04"
+            }
+          ],
+          "fdv_usd": 667847490.904469,
+          "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+          "name": "Raydium",
+          "price_usd": 1.2033347892,
+          "reserve_fdv_ratio": 0.010168782493622802,
+          "status": "ok",
+          "symbol": "RAY",
+          "total_reserve_usd": 6791195.873919277
+        }
+      ]
+    },
+    "data_gaps": [
+      {
+        "field": "market_cap_usd",
+        "reason": "market_cap_usd is null in the API response (fresh token)",
+        "section": "price_liquidity"
+      },
+      {
+        "field": "launchpad/graduation",
+        "reason": "no launchpad or graduation field in token_info / top_pools",
+        "section": "identity"
+      },
+      {
+        "field": "is_honeypot",
+        "reason": "is_honeypot is \"unknown\" in the API response (even for BONK) \u2014 not \"safe\"",
+        "section": "security"
+      },
+      {
+        "field": "drawdown/volatility",
+        "reason": "only 1 OHLCV row(s) \u2014 token too fresh for drawdown/volatility stats",
+        "section": "volatility"
+      },
+      {
+        "field": "token-vs-SOL correlation",
+        "reason": "only 0 overlapping daily-return pairs \u2014 insufficient history for a correlation",
+        "section": "volatility"
+      }
+    ],
+    "demo": false,
+    "execution_gate": {
+      "citations": [
+        {
+          "elapsed_ms": 13672,
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote",
+          "fetched_at": "2026-12-08T21:44:15.558741Z",
+          "field": "priceImpactPct",
+          "n": 13,
+          "source": "jupiter",
+          "value": "worst sell 0.034%"
+        }
+      ],
+      "exit_trap": false,
+      "exit_trap_sizes_usd": [],
+      "max_sell_impact_pct": 0.03356725124217328,
+      "reason": null,
+      "sizes": {
+        "100.0": {
+          "buy": {
+            "elapsed_ms": 1745,
+            "fetched_at": "2026-12-08T21:44:08.023869Z",
+            "inAmount": 1672520488,
+            "outAmount": 506649423956,
+            "priceImpactPct": 0.00026518283118063244,
+            "route": [
+              "Pump.fun Amm"
+            ],
+            "side": "buy",
+            "size_usd": 100.0,
+            "source": "jupiter"
+          },
+          "sell": {
+            "elapsed_ms": 1338,
+            "fetched_at": "2026-12-08T21:44:09.362224Z",
+            "inAmount": 504693606888,
+            "outAmount": 1651531546,
+            "priceImpactPct": 0.008519808563175761,
+            "route": [
+              "Pump.fun Amm"
+            ],
+            "side": "sell",
+            "size_usd": 100.0,
+            "source": "jupiter"
+          }
+        },
+        "500.0": {
+          "buy": {
+            "elapsed_ms": 1384,
+            "fetched_at": "2026-12-08T21:44:10.747006Z",
+            "inAmount": 8362602441,
+            "outAmount": 2519224761227,
+            "priceImpactPct": 0.005919921638478627,
+            "route": [
+              "Pump.fun Amm"
+            ],
+            "side": "buy",
+            "size_usd": 500.0,
+            "source": "jupiter"
+          },
+          "sell": {
+            "elapsed_ms": 1763,
+            "fetched_at": "2026-12-08T21:44:12.510132Z",
+            "inAmount": 2523468034440,
+            "outAmount": 8214618937,
+            "priceImpactPct": 0.01365370031553196,
+            "route": [
+              "Pump.fun Amm"
+            ],
+            "side": "sell",
+            "size_usd": 500.0,
+            "source": "jupiter"
+          }
+        },
+        "2000.0": {
+          "buy": {
+            "elapsed_ms": 1483,
+            "fetched_at": "2026-12-08T21:44:13.994231Z",
+            "inAmount": 33450409767,
+            "outAmount": 9867390092803,
+            "priceImpactPct": 0.02626713410193513,
+            "route": [
+              "Pump.fun Amm"
+            ],
+            "side": "buy",
+            "size_usd": 2000.0,
+            "source": "jupiter"
+          },
+          "sell": {
+            "elapsed_ms": 1564,
+            "fetched_at": "2026-12-08T21:44:15.558686Z",
+            "inAmount": 10093872137761,
+            "outAmount": 32201274863,
+            "priceImpactPct": 0.03356725124217328,
+            "route": [
+              "Pump.fun Amm"
+            ],
+            "side": "sell",
+            "size_usd": 2000.0,
+            "source": "jupiter"
+          }
+        }
+      },
+      "status": "ok",
+      "thresholds": {
+        "exit_trap_min_sell_impact_pct": 1.0,
+        "exit_trap_ratio": 5.0
+      }
+    },
+    "holders": {
+      "citations": [
+        {
+          "cached": false,
+          "elapsed_ms": 4214,
+          "endpoint": "/onchain/networks/solana/tokens/6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug/info",
+          "fetched_at": "2026-12-08T21:44:06.093028Z",
+          "field": "data.attributes",
+          "live": true,
+          "n": 1,
+          "source": "coingecko",
+          "value": "GT 79.0"
+        },
+        {
+          "cached": false,
+          "elapsed_ms": 4572,
+          "endpoint": "/onchain/networks/solana/tokens/6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug/top_holders",
+          "fetched_at": "2026-12-08T21:44:06.452308Z",
+          "field": "data.attributes.holders",
+          "live": true,
+          "n": 4,
+          "source": "coingecko",
+          "value": "top-10 87.28%"
+        }
+      ],
+      "count": 2036,
+      "distribution": {
+        "pct_11_20": 10.5864,
+        "pct_21_40": 1.3918,
+        "rest_pct": 0.7374,
+        "top_10_pct": 87.2844,
+        "top_40_pct": 99.2626
+      },
+      "reason": null,
+      "rpc_largest_accounts": "not fetched \u2014 public RPC rate-limits getTokenLargestAccounts (429 after ~2 calls, verified 2026-12-09); CoinGecko top_holders is the primary holder source",
+      "status": "ok",
+      "top_holder_share_pct": 52.6402,
+      "top_holders": [
+        {
+          "address": "DFPjJ4pK5WHkMmBPKiovqrbTG1kg4yCc7sonrBnN9D3V",
+          "label": "LP",
+          "percentage": 52.6402,
+          "value_usd": 104301.29
+        },
+        {
+          "address": "FQ9HYnzG98k3EAFUKKfT5hvLVBDsLDPL2WKHbmX8X1ec",
+          "label": null,
+          "percentage": 25.2233,
+          "value_usd": 49977.54
+        },
+        {
+          "address": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+          "label": null,
+          "percentage": 1.195,
+          "value_usd": 2367.76
+        },
+        {
+          "address": "A3cm36KqisUXVTSRCK6VQ7kvXLene4gsbQedhcd5MujQ",
+          "label": null,
+          "percentage": 1.1923,
+          "value_usd": 2362.42
+        },
+        {
+          "address": "2aSWZ3QXsNLVVBr1UB1HxSw7sqMRR2pv2qa5ohsTi5Gp",
+          "label": null,
+          "percentage": 1.1763,
+          "value_usd": 2330.69
+        },
+        {
+          "address": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+          "label": null,
+          "percentage": 1.1757,
+          "value_usd": 2329.57
+        },
+        {
+          "address": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+          "label": null,
+          "percentage": 1.1745,
+          "value_usd": 2327.11
+        },
+        {
+          "address": "EAN7utdjyxhKVaqA69DRyxW5ffBhnidRZfifmfhwUgPm",
+          "label": null,
+          "percentage": 1.1734,
+          "value_usd": 2325.02
+        },
+        {
+          "address": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+          "label": null,
+          "percentage": 1.1675,
+          "value_usd": 2313.29
+        },
+        {
+          "address": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+          "label": null,
+          "percentage": 1.1662,
+          "value_usd": 2310.65
+        }
+      ]
+    },
+    "identity": {
+      "categories": [],
+      "chain": "Solana",
+      "citations": [
+        {
+          "cached": false,
+          "elapsed_ms": 4214,
+          "endpoint": "/onchain/networks/solana/tokens/6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug/info",
+          "fetched_at": "2026-12-08T21:44:06.093028Z",
+          "field": "data.attributes",
+          "live": true,
+          "n": 1,
+          "source": "coingecko",
+          "value": "GT 79.0"
+        },
+        {
+          "cached": false,
+          "elapsed_ms": 4578,
+          "endpoint": "/onchain/networks/solana/tokens/6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug?include=top_pools",
+          "fetched_at": "2026-12-08T21:44:06.457133Z",
+          "field": "data.attributes",
+          "live": true,
+          "n": 2,
+          "source": "coingecko",
+          "value": "$1.98e-04"
+        }
+      ],
+      "coingecko_coin_id": null,
+      "decimals": 6,
+      "developer_address": "FQ9HYnzG98k3EAFUKKfT5hvLVBDsLDPL2WKHbmX8X1ec",
+      "launchpad_or_graduation": null,
+      "mint": "6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug",
+      "name": "Quantum Resistant Ledger",
+      "reason": null,
+      "status": "ok",
+      "symbol": "QRL",
+      "top_pool_created_at": "2026-12-08T14:41:44Z"
+    },
+    "mint": "6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug",
+    "name": "Quantum Resistant Ledger",
+    "price_liquidity": {
+      "citations": [
+        {
+          "cached": false,
+          "elapsed_ms": 4578,
+          "endpoint": "/onchain/networks/solana/tokens/6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug?include=top_pools",
+          "fetched_at": "2026-12-08T21:44:06.457133Z",
+          "field": "data.attributes",
+          "live": true,
+          "n": 2,
+          "source": "coingecko",
+          "value": "$1.98e-04"
+        }
+      ],
+      "fdv_usd": 198140.017238021,
+      "market_cap_usd": null,
+      "price_change_24h_pct": 295.63,
+      "price_usd": 0.0001981400173,
+      "reason": null,
+      "status": "ok",
+      "top_pools": [
+        {
+          "address": "DFPjJ4pK5WHkMmBPKiovqrbTG1kg4yCc7sonrBnN9D3V",
+          "dex": "pumpswap",
+          "name": "QRL / SOL",
+          "pool_created_at": "2026-12-08T14:41:44Z",
+          "price_change_24h_pct": 295.63,
+          "reserve_usd": 144220.9678,
+          "volume_24h_usd": 36038736.5196291
+        }
+      ],
+      "total_reserve_usd": 71717.52212389506,
+      "volume_24h_usd": 35989865.8276753,
+      "volume_reserve_ratio": 501.8280716043323,
+      "volume_reserve_ratio_display": "501.8x"
+    },
+    "risk": {
+      "bands": {
+        "BLOCK": "score < 45",
+        "CAUTION": "45 <= score < 70",
+        "PASS": "score >= 70"
+      },
+      "exit_trap_override": "Exit Trap caps the verdict at CAUTION, and forces BLOCK when it fires at $100 or worst sell impact >= 5% \u2014 regardless of score.",
+      "factors": {
+        "authority_risk": {
+          "contribution": 15.0,
+          "note": "mint + freeze authorities revoked; GT score 79.0",
+          "score": 100.0,
+          "unknown": false,
+          "weight": 15.0
+        },
+        "comparables": {
+          "contribution": 2.5,
+          "note": "reserve/FDV 0.362 vs peer median 0.010 (35.59x)",
+          "score": 25.0,
+          "unknown": false,
+          "weight": 10.0
+        },
+        "holder_concentration": {
+          "contribution": 4.0,
+          "note": "top-10 holders hold 87.28%; top-40 hold 99.26%",
+          "score": 20.0,
+          "unknown": false,
+          "weight": 20.0
+        },
+        "jupiter_gap": {
+          "contribution": 10.0,
+          "note": "worst sell impact 0.034%",
+          "score": 100.0,
+          "unknown": false,
+          "weight": 10.0
+        },
+        "liquidity": {
+          "contribution": 12.5,
+          "note": "total reserve $71,718; 24h volume/reserve 501.8x \u2014 capped at 50 (volume/reserve > 20x, wash-volume suspicion)",
+          "score": 50.0,
+          "unknown": false,
+          "weight": 25.0
+        },
+        "volatility": {
+          "contribution": 10.0,
+          "note": "insufficient OHLCV history for drawdown \u2014 neutral 50",
+          "score": 50.0,
+          "unknown": true,
+          "weight": 20.0
+        }
+      },
+      "formula": "score = (25\u00d750 + 20\u00d720 + 15\u00d7100 + 20\u00d750 + 10\u00d725 + 10\u00d7100) / 100 = 54.00 \u2192 54 (our computation \u2014 weights sum to 100)",
+      "label": "our computation",
+      "score": 54,
+      "verdict": "CAUTION",
+      "weights": {
+        "authority_risk": 15.0,
+        "comparables": 10.0,
+        "holder_concentration": 20.0,
+        "jupiter_gap": 10.0,
+        "liquidity": 25.0,
+        "volatility": 20.0
+      }
+    },
+    "security": {
+      "authorities_agree": true,
+      "citations": [
+        {
+          "cached": false,
+          "elapsed_ms": 4214,
+          "endpoint": "/onchain/networks/solana/tokens/6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug/info",
+          "fetched_at": "2026-12-08T21:44:06.093028Z",
+          "field": "data.attributes",
+          "live": true,
+          "n": 1,
+          "source": "coingecko",
+          "value": "GT 79.0"
+        },
+        {
+          "available": true,
+          "elapsed_ms": 4098,
+          "endpoint": "solana-rpc/getAccountInfo",
+          "fetched_at": "2026-12-08T21:44:05.982715Z",
+          "field": "result.value.data.parsed.info",
+          "n": 3,
+          "source": "solana_rpc",
+          "value": "spl-token"
+        }
+      ],
+      "developer_address": "FQ9HYnzG98k3EAFUKKfT5hvLVBDsLDPL2WKHbmX8X1ec",
+      "developer_holding_percentage": 41.7,
+      "freeze_authority": "no",
+      "freeze_revoked": true,
+      "gt_score": 78.96103896103895,
+      "gt_score_details": {
+        "creation": 0.0,
+        "holders": 72.5,
+        "info": 80.0,
+        "pool": 77.143,
+        "transaction": 100.0
+      },
+      "is_honeypot": "unknown",
+      "mint_authority": "no",
+      "mint_revoked": true,
+      "reason": null,
+      "rpc_freeze_revoked": true,
+      "rpc_mint_revoked": true,
+      "status": "ok",
+      "token_program": "spl-token"
+    },
+    "snapshot_path": "memos/6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug/1796766255-1.json",
+    "snapshot_ref": "memos/6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug/1796766255-1.json",
+    "summary": "Quantum Resistant Ledger (QRL) scores 54/100 (our computation) \u2014 verdict CAUTION. Price $0.00019814002, 24h 295.63%; FDV $198,140.02; total reserve $71,717.52; 24h volume $35,989,866. GT score 79.0. Top-10 holders control 87.28% of supply.",
+    "summary_kind": "template summary \u2014 LLM unavailable",
+    "symbol": "QRL",
+    "verdict": "CAUTION",
+    "verdict_reasons": [
+      {
+        "citation": {
+          "cached": false,
+          "elapsed_ms": 4214,
+          "endpoint": "/onchain/networks/solana/tokens/6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug/info",
+          "fetched_at": "2026-12-08T21:44:06.093028Z",
+          "field": "data.attributes",
+          "live": true,
+          "n": 1,
+          "source": "coingecko",
+          "value": "GT 79.0"
+        },
+        "text": "Risk score 54/100 (our computation): weakest factor is holder concentration at 20.0/100 \u2014 top-10 holders hold 87.28%; top-40 hold 99.26%."
+      },
+      {
+        "citation": {
+          "cached": false,
+          "elapsed_ms": 4214,
+          "endpoint": "/onchain/networks/solana/tokens/6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug/info",
+          "fetched_at": "2026-12-08T21:44:06.093028Z",
+          "field": "data.attributes",
+          "live": true,
+          "n": 1,
+          "source": "coingecko",
+          "value": "GT 79.0"
+        },
+        "text": "Holder concentration is extreme: the top 10 holders control 87.28% of supply."
+      },
+      {
+        "citation": {
+          "cached": false,
+          "elapsed_ms": 4578,
+          "endpoint": "/onchain/networks/solana/tokens/6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug?include=top_pools",
+          "fetched_at": "2026-12-08T21:44:06.457133Z",
+          "field": "data.attributes",
+          "live": true,
+          "n": 2,
+          "source": "coingecko",
+          "value": "$1.98e-04"
+        },
+        "text": "Thin liquidity: total reserve is only $71,717.52."
+      },
+      {
+        "citation": {
+          "cached": false,
+          "elapsed_ms": 4396,
+          "endpoint": "/onchain/networks/solana/tokens/6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug/ohlcv/day?limit=30",
+          "fetched_at": "2026-12-08T21:44:06.275817Z",
+          "field": "data.attributes.ohlcv_list",
+          "live": true,
+          "n": 5,
+          "source": "coingecko",
+          "value": "$1.99e-04"
+        },
+        "text": "Volatility is unmeasurable: only 1 daily OHLCV row(s) exist, so no drawdown can be computed."
+      }
+    ],
+    "volatility": {
+      "anomalous_trades": 0,
+      "change_30d_pct": null,
+      "change_7d_pct": null,
+      "citations": [
+        {
+          "cached": false,
+          "elapsed_ms": 4396,
+          "endpoint": "/onchain/networks/solana/tokens/6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug/ohlcv/day?limit=30",
+          "fetched_at": "2026-12-08T21:44:06.275817Z",
+          "field": "data.attributes.ohlcv_list",
+          "live": true,
+          "n": 5,
+          "source": "coingecko",
+          "value": "$1.99e-04"
+        },
+        {
+          "cached": true,
+          "cached_at": "2026-12-08T21:43:13.391249Z",
+          "elapsed_ms": 0,
+          "endpoint": "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/ohlcv/day?limit=30",
+          "fetched_at": "2026-12-08T21:44:01.884847Z",
+          "field": "data.attributes.ohlcv_list",
+          "live": true,
+          "n": 6,
+          "source": "coingecko",
+          "value": "$59.93"
+        },
+        {
+          "cached": false,
+          "elapsed_ms": 5640,
+          "endpoint": "/onchain/networks/solana/tokens/6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug/trades",
+          "fetched_at": "2026-12-08T21:44:07.521397Z",
+          "field": "data",
+          "live": true,
+          "n": 7,
+          "source": "coingecko",
+          "value": "0 anomalous / 300 sampled"
+        }
+      ],
+      "closes": [
+        [
+          1796688000,
+          0.00019895857581441847
+        ]
+      ],
+      "correlation_n_pairs": 0,
+      "correlation_sentence": "unknown",
+      "correlation_vs_sol": null,
+      "daily_vol_pct": null,
+      "first_close_usd": 0.00019895857581441847,
+      "insufficient_history": true,
+      "last_close_usd": 0.00019895857581441847,
+      "max_drawdown_pct": null,
+      "mean_daily_return_pct": null,
+      "n_rows": 1,
+      "period_return_pct": null,
+      "reason": null,
+      "sol_closes": [
+        [
+          1796428800,
+          56.545684254347
+        ],
+        [
+          1796515200,
+          61.04802020202019
+        ],
+        [
+          1796601600,
+          59.35939182655867
+        ],
+        [
+          1796688000,
+          59.931012748091035
+        ]
+      ],
+      "status": "ok",
+      "trades_sampled": 300,
+      "wash_footnote": "0 anomalous of 300 sampled trades; 24h volume is 501.8x total reserve \u2014 wash-volume flag territory"
+    }
+  }
+}

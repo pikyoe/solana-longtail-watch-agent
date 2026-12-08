@@ -1,16 +1,27 @@
 """Solana Long-Tail Watch Agent.
 
 Autonomous agent that scans new Solana pools (scout), writes citable
-diligence memos (memo), and keeps watching flagged tokens (watch/alert),
-per ~/workspace/coingecko-hackathon/design.md.
+diligence memos (memo), keeps watching flagged tokens (watch/alert),
+and dry-runs agent-signed SPL Memo attestations (attest), per
+~/workspace/coingecko-hackathon/design.md.
 
-Implemented for real in this scaffold:
+Modules (all implemented, no stubs):
   - load_config(): reads config.json (curated comparables, screening
     rules, rubric weights, alert thresholds).
   - snapshots.py: raw-JSON snapshot store (keys stripped).
   - cache.py: pre-fetch cache with visible "cached at" badge metadata.
-
-Everything else is a stub with a TODO pointing at its design.md section.
+  - coingecko.py: Pro API client (cache -> live -> stale cache -> error).
+  - jupiter.py: buy/sell quote gate incl. Exit Trap detection.
+  - risk.py: the published 6-factor rubric (weights sum to 100).
+  - memo.py: the citable diligence memo builder + HTML renderer.
+  - scout.py: megafilter screening pass + dated daily brief.
+  - watch.py: file-state re-check, diff, alerts.
+  - attest.py: agent-signed SPL Memo attestation (dry-run until funded).
+  - app.py: FastAPI web server (landing, demo, briefs, memos).
+  - cli.py: Typer CLI (``agent demo/memo/scout/watch/verify/attest``).
+  - llm.py: optional Layer-2 narrative (prose only, validated, template fallback).
+  - backtest.py: one-off Hour-1 screening backtester.
+  - verify.py: re-reads a memo snapshot and diffs each figure vs raw JSON.
 """
 
 from __future__ import annotations

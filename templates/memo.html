@@ -122,7 +122,7 @@
 
     /* Citations (§2.4 #15) */
     .citations { list-style: none; padding: 0; }
-    .citations li { border-top: 1px solid var(--line); padding: 0.5rem 0; font-size: 12px; line-height: 1.5; }
+    .citations li { border-top: 1px solid var(--line); padding: 0.5rem 0; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
     .src-pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 0.1rem 0.45rem;
       border-radius: 4px; color: #fff; }
     .src-coingecko { background: var(--pass); }
@@ -263,7 +263,7 @@
     {% endif %}
     </div>
 
-    <p>24h volume / reserve: {% if pl.volume_reserve_ratio is not none %}<strong>{{ "%.1f"|format(pl.volume_reserve_ratio) }}x</strong> (honest early trading rarely exceeds 3–5x){% else %}<span class="unknown">unknown</span>{% endif %}{% if cit_map.volume is defined %} <sup><a href="#cit-{{ cit_map.volume }}">[{{ cit_map.volume }}]</a></sup>{% endif %}</p>
+    <p>24h volume / reserve: {% if pl.volume_reserve_ratio is not none %}<strong>{{ pl.volume_reserve_ratio_display or ("%.1f"|format(pl.volume_reserve_ratio) ~ "x") }}</strong> (honest early trading rarely exceeds 3–5x){% else %}<span class="unknown">unknown</span>{% endif %}{% if cit_map.volume is defined %} <sup><a href="#cit-{{ cit_map.volume }}">[{{ cit_map.volume }}]</a></sup>{% endif %}</p>
     <p>Reserve / FDV: {% if pl.total_reserve_usd is not none and pl.fdv_usd %}<strong>{{ "%.3f"|format(pl.total_reserve_usd / pl.fdv_usd) }}</strong> (below 0.10 = paper liquidity){% else %}<span class="unknown">unknown</span>{% endif %}{% if cit_map.reserve is defined %} <sup><a href="#cit-{{ cit_map.reserve }}">[{{ cit_map.reserve }}]</a></sup>{% endif %}</p>
   </section>
 

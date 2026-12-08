@@ -178,7 +178,13 @@ async def memo_page(request: Request, mint: str, format: str = "html"):
 
     HTML by default (templates/memo.html); ``?format=json`` returns
     the memo JSON. A build failure is a 503, not a fabricated memo.
+    A malformed mint address is a 400 — never fetched.
     """
+    if not _MINT_RE.match(mint):
+        return JSONResponse(
+            status_code=400,
+            content={"error": f"invalid mint address: {mint!r}"},
+        )
     try:
         memo_obj = build_memo(mint)
     except Exception as exc:  # noqa: BLE001 - surfaced as a 503, not a memo

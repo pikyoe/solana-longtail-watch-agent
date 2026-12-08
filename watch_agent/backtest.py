@@ -346,6 +346,19 @@ def evaluate_token(mint: str, *, cg, config, peer_median_ratio,
     d11, d21 = _to_float(dist.get("11_20")), _to_float(dist.get("21_40"))
     if top10 is not None and d11 is not None and d21 is not None:
         top40 = top10 + d11 + d21
+    # Same corruption class as memo.py §4: CoinGecko returned top_10
+    # 1416.93% / rest -1347.25% live (2026-12-08 21:30 UTC, ACR). Shares of
+    # supply must each be in [0, 100] and sum to ~100 — anything else is
+    # provably corrupt, so the distribution becomes unknown (neutral 50)
+    # instead of feeding garbage into the risk score.
+    _dist_values = [top10, d11, d21, _to_float(dist.get("rest"))]
+    _dist_valid = (
+        all(v is not None for v in _dist_values)
+        and all(0 <= v <= 100 for v in _dist_values)
+        and 99 <= sum(_dist_values) <= 101
+    )
+    if not _dist_valid:
+        top10 = top40 = None
 
     def _revoked(value):
         return value.strip().lower() == "no" if isinstance(value, str) else None

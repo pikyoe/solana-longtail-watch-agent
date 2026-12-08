@@ -68,7 +68,11 @@ def memo(
             typer.echo("error: a mint address is required (or use --demo)", err=True)
             raise typer.Exit(code=2)
         typer.echo(f"building memo for {mint} ...")
-        memo_obj = build_memo(mint)
+        try:
+            memo_obj = build_memo(mint)
+        except Exception as exc:  # noqa: BLE001 - clean error, no traceback
+            typer.echo(f"error: memo build failed for {mint}: {exc}", err=True)
+            raise typer.Exit(code=1)
 
     root = _project_root()
     ts = ""
@@ -394,7 +398,11 @@ def attest(
             typer.echo("error: a mint address is required (or use --demo)", err=True)
             raise typer.Exit(code=2)
         typer.echo(f"building memo for {mint} ...")
-        memo_obj = build_memo(mint, use_llm=False)
+        try:
+            memo_obj = build_memo(mint, use_llm=False)
+        except Exception as exc:  # noqa: BLE001 - clean error, no traceback
+            typer.echo(f"error: memo build failed for {mint}: {exc}", err=True)
+            raise typer.Exit(code=1)
     result = attest_memo(memo_obj)
     typer.echo(f"attestation: {result['status']} — {result['label']}")
     typer.echo(f"memo hash: {result['memo_hash']}")

@@ -82,6 +82,18 @@ def _clamp(value: float, low: float = 0.0, high: float = 100.0) -> float:
 
 # -- factor scorers: each returns (score 0-100, note, unknown bool) ---
 
+def format_ratio(ratio):
+    """Display form of a volume/reserve ratio. The stored float stays exact,
+    but the printed form is capped: when the reserve rounds to ~$0 the raw
+    ratio explodes (live: 401,102,335,261.1x for 梁杰财) and reads as a
+    fabrication. Above 1,000,000x the ratio is meaningless anyway."""
+    if ratio is None:
+        return None
+    if ratio > 1_000_000:
+        return ">1,000,000x"
+    return f"{ratio:.1f}x"
+
+
 def liquidity_factor(reserve_usd, volume_24h_usd=None):
     """Reserve tiers; a 24h-volume/reserve ratio above 20x caps the
     score at 50 (wash-volume suspicion — e.g. ACR ran ~70x live)."""
@@ -111,7 +123,7 @@ def liquidity_factor(reserve_usd, volume_24h_usd=None):
     note = f"total reserve ${r:,.0f}"
     if volume_24h_usd is not None and r > 0:
         ratio = float(volume_24h_usd) / r
-        note += f"; 24h volume/reserve {ratio:.1f}x"
+        note += f"; 24h volume/reserve {format_ratio(ratio)}"
         if ratio > 20:
             s = min(s, 50.0)
             note += " — capped at 50 (volume/reserve > 20x, wash-volume suspicion)"

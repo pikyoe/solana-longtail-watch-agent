@@ -48,7 +48,7 @@ from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-from .risk import factor_scores, score as risk_score, verdict_for
+from .risk import factor_scores, format_ratio, score as risk_score, verdict_for
 from .snapshots import snapshot_path, write_snapshot
 
 WSOL_MINT = "So11111111111111111111111111111111111111112"
@@ -400,6 +400,25 @@ def build_memo(mint=None, *, data=None, cg=None, rpc=None, config=None,
     if mcap is None and not data_err:
         _gap("price_liquidity", "market_cap_usd", "market_cap_usd is null in the API response (fresh token)")
 
+    # Both primary sources failed: nothing is known about this token —
+    # not even that it exists. Returning an all-unknown memo would
+    # score a neutral 50/100 (CAUTION) out of pure ignorance, which is
+    # a fabricated assessment (live: /memo/not-a-mint rendered a full
+    # CAUTION memo for a mint CoinGecko 404s on every endpoint). Fail
+    # loudly instead — the CLI exits 1, the web route returns 503, the
+    # scout records "memo build failed" — per the app.py contract
+    # ("a build failure is a 503, not a fabricated memo"). One source
+    # succeeding is enough to proceed: the token is then known to
+    # exist and the memo says what is unknown about it.
+    if info_err and data_err:
+        if "404" in info_err or "404" in data_err:
+            raise ValueError(
+                f"token {mint} not found on CoinGecko "
+                f"(HTTP 404 on token_info/token_data)")
+        raise ValueError(
+            f"CoinGecko token_info and token_data both failed: "
+            f"info: {info_err}; data: {data_err}")
+
     top_pools = []
     for inc in (data_body.get("included") or []) if isinstance(data_body, dict) else []:
         pa = (inc.get("attributes") or {})
@@ -434,6 +453,11 @@ def build_memo(mint=None, *, data=None, cg=None, rpc=None, config=None,
         "fdv_usd": fdv, "market_cap_usd": mcap,
         "total_reserve_usd": reserve, "volume_24h_usd": vol24h,
         "volume_reserve_ratio": (vol24h / reserve) if (vol24h is not None and reserve) else None,
+        # Display form only — the raw ratio is kept exact above. When the
+        # reserve rounds to ~$0 the raw ratio explodes (401bn x live) and
+        # must never be printed as-is.
+        "volume_reserve_ratio_display": format_ratio(
+            (vol24h / reserve) if (vol24h is not None and reserve) else None),
         "top_pools": top_pools,
         "status": "unknown" if data_err else "ok",
         "reason": data_err,
@@ -511,6 +535,27 @@ def build_memo(mint=None, *, data=None, cg=None, rpc=None, config=None,
     top40 = None
     if top10 is not None and dist_11_20 is not None and dist_21_40 is not None:
         top40 = top10 + dist_11_20 + dist_21_40
+    # Distribution buckets are shares of supply: each must be in [0, 100]
+    # and the four must sum to ~100. CoinGecko has returned corrupt values
+    # live (2026-12-08 21:30 UTC, ACR: top_10 1416.93%, rest -1347.25%,
+    # LP top holder 1242.16% / $4.35bn on a ~$65k FDV token). An impossible
+    # share must never be printed as fact — the whole block becomes
+    # unknown and the holder factor falls back to neutral 50.
+    _dist_values = [top10, dist_11_20, dist_21_40, dist_rest]
+    _dist_valid = (
+        all(v is not None for v in _dist_values)
+        and all(0 <= v <= 100 for v in _dist_values)
+        and 99 <= sum(_dist_values) <= 101
+    )
+    _dist_invalid = any(v is not None for v in _dist_values) and not _dist_valid
+    if _dist_invalid and not info_err:
+        _gap("holders", "distribution_percentage",
+             "distribution percentages are inconsistent "
+             f"(top-10 {top10}%, 11–20 {dist_11_20}%, 21–40 {dist_21_40}%, "
+             f"rest {dist_rest}% — sum "
+             f"{sum(v for v in _dist_values if v is not None):.2f}%) — treated as unknown")
+    if not _dist_valid:
+        top10 = dist_11_20 = dist_21_40 = dist_rest = top40 = None
     holder_count = ((info.get("holders") or {}).get("count"))
     top_list = []
     for h in (holders_attrs.get("holders") or []):
@@ -519,10 +564,25 @@ def build_memo(mint=None, *, data=None, cg=None, rpc=None, config=None,
             "percentage": _to_float(h.get("percentage")),
             "value_usd": _to_float(h.get("value")),
         })
+    # Same corruption class as the distribution block: a top-holder share
+    # outside [0, 100]% (or a negative value) is provably wrong, so the
+    # whole list's percentages/values become unknown rather than printed.
+    _top_list_valid = all(
+        (h["percentage"] is None or 0 <= h["percentage"] <= 100)
+        and (h["value_usd"] is None or h["value_usd"] >= 0)
+        for h in top_list
+    )
+    if top_list and not _top_list_valid and not holders_err:
+        _gap("holders", "top_holders",
+             "top_holders percentages are inconsistent "
+             f"(largest entry {top_list[0]['percentage']}%) — percentages and values treated as unknown")
+        for h in top_list:
+            h["percentage"] = None
+            h["value_usd"] = None
     top1_share = top_list[0]["percentage"] if top_list else None
     if holders_err:
         _gap("holders", "top_holders", f"top_holders failed: {holders_err}")
-    if top10 is None and not info_err:
+    if top10 is None and not info_err and not _dist_invalid:
         _gap("holders", "distribution_percentage", "token_info carries no holder distribution")
     holders = {
         "count": holder_count,
@@ -570,7 +630,7 @@ def build_memo(mint=None, *, data=None, cg=None, rpc=None, config=None,
         wash_note = f"{anomalous} anomalous of {n_trades} sampled trades"
     if vol_reserve is not None and vol_reserve > 10:
         wash_note = (wash_note + "; " if wash_note else "") + (
-            f"24h volume is {vol_reserve:.1f}x total reserve — wash-volume flag territory")
+            f"24h volume is {format_ratio(vol_reserve)} total reserve — wash-volume flag territory")
     if wash_note is None:
         wash_note = "no wash signal in the sampled data (see data gaps if trades are unknown)"
 
@@ -697,7 +757,9 @@ def build_memo(mint=None, *, data=None, cg=None, rpc=None, config=None,
     reasons.append(_reason(
         f"Risk score {risk['score']}/100 (our computation): weakest factor is "
         f"{worst[0].replace('_', ' ')} at {worst[1]['score']}/100 — {worst[1]['note']}.",
-        info_cit if worst[0] in ("authority_risk", "holder_concentration") else data_cit))
+        {"authority_risk": info_cit, "holder_concentration": info_cit,
+         "liquidity": data_cit, "comparables": data_cit,
+         "volatility": ohlcv_cit, "jupiter_gap": gate_cit}.get(worst[0], data_cit)))
     if top10 is not None and top10 > 60:
         reasons.append(_reason(
             f"Holder concentration is extreme: the top 10 holders control {top10:.2f}% of supply.",
@@ -1186,15 +1248,28 @@ def latency_by_source(memo: dict) -> dict:
 # ---------------------------------------------------------------------------
 
 def find_demo_snapshot(mint=BONK_MINT, *, base_dir=None):
-    """Newest memo snapshot (payload with a "memo" key) for a mint.
+    """Newest SHIPPED memo snapshot (payload with a "memo" key) for a mint.
 
     The shipped demo snapshot is a real memo built live from fetched
     data — never a hand-written sample. Returns (path, payload) or
     (None, None) when no memo snapshot exists yet.
+
+    The demo must be stable: the README quotes its output (built time,
+    snapshot path, memo hash). Local runs (``agent memo`` / ``agent
+    watch`` / the web server) keep writing newer snapshots next to it,
+    so "newest file wins" made the demo drift — after one watch run it
+    silently switched to a newer memo and the README excerpt went stale.
+    Prefer a snapshot tracked in git (the curated, shipped one); fall
+    back to the newest local snapshot when git is unavailable or
+    nothing is tracked (e.g. a tarball without .git).
     """
     from .snapshots import list_snapshots, read_snapshot
     root = Path(base_dir) if base_dir is not None else Path(__file__).resolve().parent.parent / "memos"
-    for path in list_snapshots(mint, base_dir=root):
+    paths = list_snapshots(mint, base_dir=root)
+    tracked = _tracked_snapshot_paths(mint, root)
+    if tracked:
+        paths = sorted(paths, key=lambda p: (p.name in tracked, p.name), reverse=True)
+    for path in paths:
         try:
             payload = read_snapshot(path)
         except Exception:
@@ -1202,6 +1277,20 @@ def find_demo_snapshot(mint=BONK_MINT, *, base_dir=None):
         if isinstance(payload, dict) and isinstance(payload.get("memo"), dict):
             return path, payload
     return None, None
+
+
+def _tracked_snapshot_paths(mint: str, memos_root: Path) -> set[str]:
+    """Filenames under memos/<mint>/ tracked in git ({} if unavailable)."""
+    try:
+        import subprocess
+        repo_root = Path(__file__).resolve().parent.parent
+        out = subprocess.run(
+            ["git", "ls-files", f"memos/{mint}/"],
+            cwd=repo_root, capture_output=True, text=True, timeout=10,
+        )
+        return {Path(line).name for line in out.stdout.splitlines() if line.strip()}
+    except Exception:  # noqa: BLE001 - git is a preference, never a requirement
+        return set()
 
 
 def load_demo_memo(mint=BONK_MINT, *, base_dir=None):

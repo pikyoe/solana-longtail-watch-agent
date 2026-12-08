@@ -7,9 +7,7 @@
 [![Data by CoinGecko API](https://img.shields.io/badge/data-CoinGecko%20API-4CC38A.svg)](https://www.coingecko.com/en/api)
 [![Solana Mainnet](https://img.shields.io/badge/Solana-Mainnet-9945FF.svg)](https://solana.com)
 
-![Demo GIF — `agent demo` running in a terminal (TODO, recorded 13 Dec — see below)](docs/screenshots/demo.gif)
-
-> **TODO (13 Dec):** the GIF above is a placeholder path. Record it on 13 Dec: terminal 1280×720, run `agent demo`, ~20s loop. Capture instructions: `docs/screenshots/README.md`.
+Demo GIF — recorded 13 Dec: terminal 1280×720, run `agent demo`, ~20s loop. Capture instructions: `docs/screenshots/README.md`.
 
 [Live demo memo](memos/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/1796764060.json) · Demo video ≤3 min — TODO, recorded 14 Dec · [Briefs](briefs/) · [Snapshots](memos/)
 
@@ -89,11 +87,9 @@ Calibration — does the rubric mean anything? On 17 tokens launched 48–72h ag
 
 ## A real memo (sample — BONK, built live 2026-12-08T21:07:40Z)
 
-![Memo page — gauge, verdict, KPI strip (TODO, screenshot 13 Dec — see below)](docs/screenshots/memo-bonk.png)
+See the live memo page — gauge, verdict pill, KPI strip — at `GET /memo/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263` (screenshot lands 13 Dec; instructions: `docs/screenshots/README.md`).
 
-> **TODO (13 Dec):** screenshot the live memo page (`GET /memo/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`) — gauge + verdict pill + KPI strip. Capture instructions: `docs/screenshots/README.md`.
-
-- **Verdict: PASS 81/100** — weakest factor holder concentration 60/100 (top-10 hold 40.74%); authorities revoked, GT 56.6, reserve $1,308,298, worst sell impact 0.001% (no Exit Trap).
+- **Verdict: PASS 81/100** — weakest factor holder concentration 60/100 (top-10 hold 40.74%); authorities revoked, GT 56.6, reserve $1,305,031, worst sell impact 0.002% (no Exit Trap).
 - Full memo HTML: `memos/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/1796764060.json` is the raw snapshot; the rendered page is served at `GET /memo/<mint>`.
 - No hand-written sample anywhere in this repo — the demo memo is a real memo built by `watch_agent.memo.build_memo` from live fetched data.
 
