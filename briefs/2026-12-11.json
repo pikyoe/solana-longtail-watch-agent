@@ -1,0 +1,299 @@
+{
+  "date": "2026-12-11",
+  "deferred": [
+    {
+      "age_hours": 37.96550259333333,
+      "dex": "pumpswap",
+      "fdv_usd": 253799840.769538,
+      "mint": "92mAPP4UCEWsmn18Eicm6Qbic7byY3sxYMHnbZsFpump",
+      "name": "UGR / SOL",
+      "pool_address": "2yubKXBmnARWPp2ADC4c9JB26BQbHF2kVzKqowFa6ArN",
+      "pool_created_at": "2026-12-09T23:58:25Z",
+      "reason": "passed screening \u2014 memo deferred (cap: 5 full memos per run)",
+      "reserve_usd": 1008726.2744,
+      "volume_24h_usd": 449666.63437465
+    },
+    {
+      "age_hours": 39.637447039722225,
+      "dex": "pumpswap",
+      "fdv_usd": 1009395553.58822,
+      "mint": "XX8ht4EjoNfadGnTWBtMb4em7ShAWiAGEqnvudYpump",
+      "name": "USOV / SOL",
+      "pool_address": "7HeMtGSp97saxPSD5umyz9cPQDA1KbVq9hhz6uv9xfSv",
+      "pool_created_at": "2026-12-09T22:18:06Z",
+      "reason": "passed screening \u2014 memo deferred (cap: 5 full memos per run)",
+      "reserve_usd": 2016581.7167,
+      "volume_24h_usd": 192965.647822545
+    },
+    {
+      "age_hours": 41.37272481916666,
+      "dex": "pumpswap",
+      "fdv_usd": 4651746.60536666,
+      "mint": "yRpJ32RNkPVDF8p8MT1bRDi13sYhS7dXWkbk7TKpump",
+      "name": "NOAF / SOL",
+      "pool_address": "AGD2wo7sGW3mRqxRo7Gr2ZfHU3W2HmNCGmSHTA1b4kkP",
+      "pool_created_at": "2026-12-09T20:33:59Z",
+      "reason": "passed screening \u2014 memo deferred (cap: 5 full memos per run)",
+      "reserve_usd": 136206.7697,
+      "volume_24h_usd": 101327.468385197
+    },
+    {
+      "age_hours": 45.70050259888889,
+      "dex": "pumpswap",
+      "fdv_usd": 9484854.09865627,
+      "mint": "R6hh7xyiHSEi33ixQZxjEzr6dbZ5Njtzg2q5thspump",
+      "name": "USOV / SOL",
+      "pool_address": "EmeSTvKmJeXBPcmbJPKCBknKi27cvybxGzHC7BWpmzwX",
+      "pool_created_at": "2026-12-09T16:14:19Z",
+      "reason": "passed screening \u2014 memo deferred (cap: 5 full memos per run)",
+      "reserve_usd": 194783.5261,
+      "volume_24h_usd": 101455.284082402
+    },
+    {
+      "age_hours": 48.79105816055556,
+      "dex": "pumpswap",
+      "fdv_usd": 23370725.9563198,
+      "mint": "YjxT5aZyL917M8e192KkT2G5KQVDw7eQRZYS54ypump",
+      "name": "DOF / SOL",
+      "pool_address": "FH1dh5XS435wgZXnpvjiR39TWr5pocL38rtVAQbjo3UP",
+      "pool_created_at": "2026-12-09T13:08:53Z",
+      "reason": "passed screening \u2014 memo deferred (cap: 5 full memos per run)",
+      "reserve_usd": 306204.6986,
+      "volume_24h_usd": 102867.688870966
+    },
+    {
+      "age_hours": 49.76883594083333,
+      "dex": "pumpswap",
+      "fdv_usd": 979024.867952263,
+      "mint": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump",
+      "name": "TWO / SOL",
+      "pool_address": "HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo",
+      "pool_created_at": "2026-12-09T12:10:13Z",
+      "reason": "passed screening \u2014 memo deferred (cap: 5 full memos per run)",
+      "reserve_usd": 81086.7555,
+      "volume_24h_usd": 2121508.78423287
+    },
+    {
+      "age_hours": 49.83272483166667,
+      "dex": "pumpswap",
+      "fdv_usd": 5415457.25168134,
+      "mint": "V2d8iaqhHmocgpZRtANNfYBU1ZvVo2DktrY7HBnpump",
+      "name": "DOF / SOL",
+      "pool_address": "4yGboW979e1hinsJk9rt2xprr1tDhPPqjZDBPDWLnZNN",
+      "pool_created_at": "2026-12-09T12:06:23Z",
+      "reason": "passed screening \u2014 memo deferred (cap: 5 full memos per run)",
+      "reserve_usd": 147192.0585,
+      "volume_24h_usd": 101099.656510132
+    },
+    {
+      "age_hours": 52.20300261138889,
+      "dex": "pumpswap",
+      "fdv_usd": 143371142.250316,
+      "mint": "gyba3G6nPiyysEXipzJUJwFZ2j7ZSRYBhMwkMnypump",
+      "name": "GOTF / SOL",
+      "pool_address": "4rvsQ4PGykesXWdbPaeqp8zzTShCXV4Puep18z5gFgcZ",
+      "pool_created_at": "2026-12-09T09:44:10Z",
+      "reason": "passed screening \u2014 memo deferred (cap: 5 full memos per run)",
+      "reserve_usd": 759538.8842,
+      "volume_24h_usd": 103535.764063927
+    },
+    {
+      "age_hours": 63.94355816861111,
+      "dex": "pumpswap",
+      "fdv_usd": 267831325.404044,
+      "mint": "H48h6c9er45UCrRhTwwjFCgXjTTVVYnZCXqQf5TYpump",
+      "name": "AU79 / SOL",
+      "pool_address": "8LRRZjca6D91B2zovK24AHcSzoJSF6Ny5eReBeMeBZJF",
+      "pool_created_at": "2026-12-08T21:59:44Z",
+      "reason": "passed screening \u2014 memo deferred (cap: 5 full memos per run)",
+      "reserve_usd": 1039378.7723,
+      "volume_24h_usd": 427343.61145022
+    }
+  ],
+  "deferred_count": 9,
+  "flagged": [
+    {
+      "age_hours": 8.05,
+      "dex": "pumpswap",
+      "fdv_usd": 1518539334.5873,
+      "gt_score": 88.57142857142858,
+      "mint": "FcztRZq7M2vjvKBBsH3odgHqmPtVwnrq6t9eq79pump",
+      "name": "UOF",
+      "pool_address": "A8VhhAW1csun1CSdoeRYH8giZu8ZU8h4Swdj9cbjVGuP",
+      "pool_created_at": "2026-12-11T05:53:10Z",
+      "reason": "Risk score 82/100 (our computation): weakest factor is comparables at 25.0/100 \u2014 reserve/FDV 0.001 vs peer median 0.010 (0.08x).",
+      "reserve_usd": 2463466.2802,
+      "score": 82,
+      "snapshot_ref": "memos/FcztRZq7M2vjvKBBsH3odgHqmPtVwnrq6t9eq79pump/1796997400.json",
+      "symbol": "UOF",
+      "verdict": "PASS",
+      "volume_24h_usd": 1241143.85952377
+    },
+    {
+      "age_hours": 8.23,
+      "dex": "pumpswap",
+      "fdv_usd": 854834160.618422,
+      "gt_score": 85.45454545454545,
+      "mint": "PYdueaqHz6i4qC5Ae4RXCjx4MEaCK2PPUF2uzFkpump",
+      "name": "UOF",
+      "pool_address": "CFbnEbxiy5VB2d9cBz5dGKGAbuS9uP9NwoNvdrYHpYpz",
+      "pool_created_at": "2026-12-11T05:42:45Z",
+      "reason": "Risk score 82/100 (our computation): weakest factor is comparables at 40.0/100 \u2014 reserve/FDV 0.001 vs peer median 0.010 (0.11x).",
+      "reserve_usd": 1854214.9635,
+      "score": 82,
+      "snapshot_ref": "memos/PYdueaqHz6i4qC5Ae4RXCjx4MEaCK2PPUF2uzFkpump/1796997415-1.json",
+      "symbol": "UOF",
+      "verdict": "PASS",
+      "volume_24h_usd": 930959.271586407
+    },
+    {
+      "age_hours": 11.72,
+      "dex": "pumpswap",
+      "fdv_usd": 115339133.063425,
+      "gt_score": 78.8051948051948,
+      "mint": "sYRtYaDJJfSG6yZDqipdb3XYPrJZ3k942eXX2xdpump",
+      "name": "NBR",
+      "pool_address": "GBRWsDd2wNfAx2Z8HnbtrLBQ79QCxccBUfU8oeQBTii",
+      "pool_created_at": "2026-12-11T02:13:17Z",
+      "reason": "Risk score 82/100 (our computation): weakest factor is volatility at 50.0/100 \u2014 insufficient OHLCV history for drawdown \u2014 neutral 50.",
+      "reserve_usd": 680480.0083,
+      "score": 82,
+      "snapshot_ref": "memos/sYRtYaDJJfSG6yZDqipdb3XYPrJZ3k942eXX2xdpump/1796997428-1.json",
+      "symbol": "NBR",
+      "verdict": "PASS",
+      "volume_24h_usd": 343220.271031212
+    },
+    {
+      "age_hours": 12.86,
+      "dex": "pumpswap",
+      "fdv_usd": 143037963.466204,
+      "gt_score": 78.8051948051948,
+      "mint": "cXQW6HQssbe2JeRQC5WDryNbJCeNea4wuj3ZTA4pump",
+      "name": "NBR",
+      "pool_address": "UWdYiKFg6ALrcSu3LU7Wsm4geBYSSorJuhs7zmMSGUg",
+      "pool_created_at": "2026-12-11T01:04:29Z",
+      "reason": "Risk score 82/100 (our computation): weakest factor is volatility at 50.0/100 \u2014 insufficient OHLCV history for drawdown \u2014 neutral 50.",
+      "reserve_usd": 758248.6605,
+      "score": 82,
+      "snapshot_ref": "memos/cXQW6HQssbe2JeRQC5WDryNbJCeNea4wuj3ZTA4pump/1796997441-1.json",
+      "symbol": "NBR",
+      "verdict": "PASS",
+      "volume_24h_usd": 396501.425952812
+    },
+    {
+      "age_hours": 21.57,
+      "dex": "raydium",
+      "fdv_usd": 38079247.6923186,
+      "gt_score": 90.64935064935065,
+      "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+      "name": "STONK",
+      "pool_address": "6JQ1NzcyVV39m8VbHQecgNYcaCVAbhwBuNkfA2gp6DGv",
+      "pool_created_at": "2026-12-10T16:21:59Z",
+      "reason": "Risk score 82/100 (our computation): weakest factor is comparables at 40.0/100 \u2014 reserve/FDV 0.066 vs peer median 0.010 (6.37x).",
+      "reserve_usd": 15024.8183,
+      "score": 82,
+      "snapshot_ref": "memos/6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx/1796997454-1.json",
+      "symbol": "STONK",
+      "verdict": "PASS",
+      "volume_24h_usd": 80487.4007633931
+    }
+  ],
+  "flagged_count": 5,
+  "rules": {
+    "_note": "Megafilter screening rules for the scout (design.md Scout brief). Values are starting points; sanity-check against live megafilter output in build.",
+    "max_pool_age_hours": 72,
+    "min_good_gt_score": 60,
+    "min_liquidity_usd": 10000,
+    "min_pool_age_hours": 1,
+    "min_volume_24h_usd": 5000
+  },
+  "run_at": "2026-12-11T13:57:34.388921Z",
+  "screened_out": [
+    {
+      "age_hours": 94.50911372583333,
+      "dex": "pumpswap",
+      "fdv_usd": 368235.343398166,
+      "mint": "6SjiDj8z9BrMdUCiYAYbJ4pqGM2ofpgWpKd8fuTG1qu8",
+      "name": "Poppy / SOL",
+      "pool_address": "GR2Fb1RPzX6xqwFEx1TF3hNAuckDhxvG21Vqf2yNz5JL",
+      "pool_created_at": "2026-12-07T15:25:48Z",
+      "reserve_usd": 49795.0606,
+      "screened_out_reasons": [
+        "pool age 94.5h > max 72h (no longer new)"
+      ],
+      "volume_24h_usd": 1077984.19766807
+    },
+    {
+      "age_hours": 106.13328039777777,
+      "dex": "pumpswap",
+      "fdv_usd": 564654382.05949,
+      "mint": "gF9dBuFerSNcD4F37EZnXqKouPxejU1pjMzM32Ppump",
+      "name": "NOAF / SOL",
+      "pool_address": "AvEnWyT5nZeiSrtXfLxSGimSh7C8BjfP1eQvPxPvRQjw",
+      "pool_created_at": "2026-12-07T03:48:21Z",
+      "reserve_usd": 1508485.0319,
+      "screened_out_reasons": [
+        "pool age 106.1h > max 72h (no longer new)"
+      ],
+      "volume_24h_usd": 105369.790400547
+    },
+    {
+      "age_hours": 106.94355817833333,
+      "dex": "pumpswap",
+      "fdv_usd": 143796394.097105,
+      "mint": "G7GLFbHv4sG87o2JY5AQvKbmfdsNyDtZbRF7R341pump",
+      "name": "GOTF / SOL",
+      "pool_address": "4KJ4jENTDu6HVKi9aurdhD3pefnWfSiBsKkPv1qXMHXn",
+      "pool_created_at": "2026-12-07T02:59:44Z",
+      "reserve_usd": 762362.0114,
+      "screened_out_reasons": [
+        "pool age 106.9h > max 72h (no longer new)"
+      ],
+      "volume_24h_usd": 163924.086694767
+    },
+    {
+      "age_hours": 130.47411373611112,
+      "dex": "pumpswap",
+      "fdv_usd": 407915338.208625,
+      "mint": "YMZtKPKNp7e8oWVPNCn66UCA6ozPjMuVBU97Mm9pump",
+      "name": "GOTF / SOL",
+      "pool_address": "Fsu1pBLn6riJP2npHLR9Ka4tEk8jebFnjhYAfQPSt4ib",
+      "pool_created_at": "2026-12-06T03:27:54Z",
+      "reserve_usd": 1282855.4445,
+      "screened_out_reasons": [
+        "pool age 130.5h > max 72h (no longer new)"
+      ],
+      "volume_24h_usd": 105546.628196493
+    },
+    {
+      "age_hours": 133.62133596027778,
+      "dex": "pumpswap",
+      "fdv_usd": 11514492.2084655,
+      "mint": "dTt85WhJRbgkJFGPdXiurYaWASFysnevqineCjVpump",
+      "name": "UOX / SOL",
+      "pool_address": "87BrDzR8g2ruz3jhehs5dnyFgAUu6B9Z8e5rA6LoQJaQ",
+      "pool_created_at": "2026-12-06T00:19:04Z",
+      "reserve_usd": 216391.8508,
+      "screened_out_reasons": [
+        "pool age 133.6h > max 72h (no longer new)"
+      ],
+      "volume_24h_usd": 106226.813318098
+    },
+    {
+      "age_hours": 145.00716929555554,
+      "dex": "pumpswap",
+      "fdv_usd": 18026411.9476409,
+      "mint": "Do3zbvfb1A5WJYoDSzwWaBJZ62LoNhQLCNN4uUEpump",
+      "name": "USAR / SOL",
+      "pool_address": "EPza7zNB66PnenQJhF5FHgp9RsqZAZ48jBgViQBpbpyb",
+      "pool_created_at": "2026-12-05T12:55:55Z",
+      "reserve_usd": 268890.8888,
+      "screened_out_reasons": [
+        "pool age 145.0h > max 72h (no longer new)"
+      ],
+      "volume_24h_usd": 114243.102131916
+    }
+  ],
+  "screened_out_count": 6,
+  "screened_total": 20
+}
