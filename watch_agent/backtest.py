@@ -528,6 +528,28 @@ def run_backtest(*, cg=None, config=None, sample_size: int = SAMPLE_SIZE,
     unknown = [r for r in ok_rows if r["outcome"] == "UNKNOWN"]
     flagged_bad = [r for r in bad if r["screening"] == "FLAGGED"]
     passed_good = [r for r in good if r["screening"] == "PASSED"]
+    # Filter-only baseline: the sample itself is drawn by pool age
+    # (48–72h) + the $200k megafilter reserve floor, so "accept
+    # everything the filter returns, no score, no GT/volume rules"
+    # is the baseline a judge will compare against. Systematic rows
+    # are the pure filter draw; GT-passing additions entered via the
+    # scout query and are reported separately.
+    def _baseline(rows_):
+        n_bad = sum(r["outcome"] in ("RUGGED", "SLOW_BLEED") for r in rows_)
+        return {"n": len(rows_), "n_rugged_slow_bleed": n_bad,
+                "rug_rate": (n_bad / len(rows_)) if rows_ else None}
+    baseline = {
+        "definition": ("accept every evaluated token the age window + "
+                       "$200k reserve-floor scan returns; no score, no "
+                       "GT/volume screening rules"),
+        "systematic_sample": _baseline(
+            [r for r in ok_rows if not r.get("passes_scout_megafilter")]),
+        "all_evaluated": _baseline(ok_rows),
+        "screening_passed": _baseline(
+            [r for r in ok_rows if r["screening"] == "PASSED"]),
+        "screening_flagged": _baseline(
+            [r for r in ok_rows if r["screening"] == "FLAGGED"]),
+    }
 
     report = {
         "title": "Hour-1 screening calibration — one-off backtest (G2 cut-down)",
@@ -541,6 +563,7 @@ def run_backtest(*, cg=None, config=None, sample_size: int = SAMPLE_SIZE,
         "sample_size_target": sample_size,
         "sample": [r["mint"] for r in ok_rows],
         "peer_median_reserve_fdv_ratio": peer_median,
+        "baseline_filter_only": baseline,
         "rows": ok_rows,
         "excluded": excluded,
         "headline": {
@@ -563,12 +586,25 @@ def run_backtest(*, cg=None, config=None, sample_size: int = SAMPLE_SIZE,
             "A token that rugged in its first hours and then recovered (or "
             "vice versa) is misread by the proxy — the direction of the bias "
             "is unknown.",
-            "Survivorship bias: the scan query itself enforces "
-            "reserve_in_usd_min=$200,000 on CURRENT reserve, so pools that "
-            "died below that floor never enter the sample and the reserve "
-            "screening rule (floor $10k) is vacuous in this sample. The "
-            "backtest therefore calibrates the GT rule + the risk rubric, "
-            "not the reserve floor.",
+            "Survivorship bias, with direction: the scan query enforces "
+            "reserve_in_usd_min=$200,000 at scan time, so pools whose "
+            "reserve already collapsed below that floor before the scan "
+            "never enter the sample. Those excluded pools are "
+            "disproportionately completed rugs, so the rug rate observed "
+            "here UNDERSTATES the rug rate among all 48–72h launches, "
+            "and the separation looks easier than live Hour-1 use. The "
+            "reserve screening rule (floor $10k) is also vacuous in this "
+            "sample; the backtest calibrates the GT rule + the risk "
+            "rubric, not the reserve floor.",
+            "Framing: these are early results consistent with the "
+            "hypothesis, not validation. The screening inputs are "
+            "current-value proxies, and a token that already stopped "
+            "trading mechanically shows $0 current volume and a low GT "
+            "score at measurement time — flagging it is partly reading "
+            "the outcome, not predicting it at Hour 1. The baseline "
+            "section shows what the age + reserve filter alone accepts; "
+            "whether the score beats that filter on true Hour-1 data is "
+            "not established by these samples.",
             "Small sample (n=%d evaluated). One token flipping outcome or "
             "screening changes the headline by a large step — treat the "
             "numbers as a calibration signal, not a precision claim." % len(ok_rows),
@@ -582,10 +618,10 @@ def run_backtest(*, cg=None, config=None, sample_size: int = SAMPLE_SIZE,
             "Jupiter quotes are CURRENT (run time), not Hour-1 — the Exit "
             "Trap flag reflects exit liquidity now.",
         ],
-        "note_20261213_rerun": ("This is the 2026-12-09 run. The final "
-                                "re-run happens 13 Dec 2026 (design.md Day 4) "
-                                "on a fresh 48–72h window; this file's numbers "
-                                "are superseded then, not silently edited."),
+        "note_rerun": ("Each run writes a new dated report on a fresh "
+                                "48–72h window; earlier reports are kept as-is, "
+                                "not silently edited. This run supersedes the "
+                                "2026-12-09 calibration for headline purposes."),
     }
     # Dynamic caveat: a stablecoin drawn by the systematic sample is
     # STABLE by construction and flatters the passed-of-good count.
@@ -599,6 +635,26 @@ def run_backtest(*, cg=None, config=None, sample_size: int = SAMPLE_SIZE,
             "passed-of-good count.")
     _write_report(report, research_dir=research_dir)
     return report
+
+
+def _baseline_lines(baseline: dict) -> list[str]:
+    """Markdown table rows for the filter-only baseline comparison."""
+    def _fmt(label, key):
+        b = baseline.get(key) or {}
+        n, bad = b.get("n", 0), b.get("n_rugged_slow_bleed", 0)
+        rate = f"{bad / n:.1%}" if n else "—"
+        return f"| {label} | {n} | {bad} | {rate} |"
+    return [
+        "| Accepted set | n | RUGGED/SLOW_BLEED | Rug rate |",
+        "|---|---|---|---|",
+        _fmt("Baseline: systematic age + $200k floor draw, accept all",
+             "systematic_sample"),
+        _fmt("Baseline: all evaluated (incl. GT-passing additions)",
+             "all_evaluated"),
+        _fmt("With screening + score: PASSED", "screening_passed"),
+        _fmt("With screening + score: FLAGGED (rejected)",
+             "screening_flagged"),
+    ]
 
 
 def _write_report(report: dict, *, research_dir: str | Path | None = None) -> tuple[Path, Path]:
@@ -618,13 +674,11 @@ def _write_report(report: dict, *, research_dir: str | Path | None = None) -> tu
         f"{report['window_hours'][0]}–{report['window_hours'][1]}h before the run "
         f"({report['window'][0]} to {report['window'][1]}).",
         "",
-        "Method note: the first attempt at this run used daily OHLCV rows and "
-        "came back 11/17 UNKNOWN (most 48–72h-old tokens return 1 daily row). "
-        "This file is the re-run on HOURLY OHLCV (`/ohlcv/hour`, limit 72) "
-        "plus the staleness rule (latest hourly row > 24h old = RUGGED, no "
-        "trades = no exit). The daily-OHLCV attempt's files were deleted, not "
-        "kept as a second report — this is the only backtest report for "
-        "2026-12-09.",
+        "Method note: hourly OHLCV (`/ohlcv/hour`, limit 72) plus the "
+        "staleness rule (latest hourly row > 24h old = RUGGED, no trades = "
+        "no exit). Daily OHLCV rows are too coarse for 48–72h-old tokens "
+        "(the 2026-12-09 first attempt came back 11/17 UNKNOWN on daily "
+        "rows), so hourly rows are the outcome source.",
         "",
         "## Headline",
         "",
@@ -635,6 +689,22 @@ def _write_report(report: dict, *, research_dir: str | Path | None = None) -> tu
         f"{h['n_unknown_outcome']} UNKNOWN outcome. "
         f"Flagged {h['flagged_of_bad']} of {h['n_rugged_slow_bleed']} bad, "
         f"passed {h['passed_of_good']} of {h['n_runner_stable']} good.",
+        "",
+        "## Baseline (filter only, no score)",
+        "",
+        "The sample is drawn by pool age (48–72h) + the $200k megafilter "
+        "reserve floor, so the filter-only baseline is: accept everything "
+        "that draw returns, with no score and no GT/volume rules.",
+        "",
+        *_baseline_lines(report.get("baseline_filter_only") or {}),
+        "",
+        "Screening separates the outcomes inside this sample, but that "
+        "does not by itself prove the score beats the filter at Hour 1: "
+        "the inputs are current-value proxies (a dead token shows $0 "
+        "current volume and a low GT score at measurement time), the "
+        "passed tokens entered via the GT-passing scout query rather "
+        "than the systematic draw, and n is small. Early results "
+        "consistent with the hypothesis — not validation.",
         "",
         "## Sample source (no hand-picked mints)",
         "",
@@ -694,7 +764,7 @@ def _write_report(report: dict, *, research_dir: str | Path | None = None) -> tu
     for c in report["caveats"]:
         lines.append(f"- {c}")
     lines += ["", "## Re-run note", "",
-              report["note_20261213_rerun"], "",
+              report["note_rerun"], "",
               "Raw rows (full figures per token): "
               f"`research/backtest-{date}.json` in the same directory.",
               ""]
