@@ -86,8 +86,9 @@ flowchart LR
 |---|---|---|---|---|
 | [2026-12-08](briefs/2026-12-08.md) | 20 | 5 (1 PASS, 4 CAUTION) | 3 (pool age < 1h, too fresh to judge) | none yet |
 | [2026-12-11](briefs/2026-12-11.md) | 20 | 5 (5 PASS, all 82/100: UOF ×2 mints, NBR ×2 mints, STONK) | 6 (pool age > 72h, no longer new) | none yet |
+| [2026-12-12](briefs/2026-12-12.md) | 20 | 5 (2 PASS: NBR 82/100, NBR 80/100; 3 CAUTION 51/100: meetmotes, UOF, NBR — holder concentration) | 0 | none yet |
 
-Two seeded scout runs so far (8 and 11 Dec); the watch list grew to 11 tokens after the 11 Dec run. The brief files are the early record: every flagged pool links to its memo snapshot, every screened-out pool names its rule and its number. Deferred pools (passed screening, memo cap reached) are listed too — nothing is silently dropped.
+Three seeded scout runs so far (8, 11 and 12 Dec UTC; the latest run at 2026-12-12T18:31Z); the watch list grew to 16 tokens after the 12 Dec run. The brief files are the early record: every flagged pool links to its memo snapshot, every screened-out pool names its rule and its number. Deferred pools (passed screening, memo cap reached) are listed too — nothing is silently dropped.
 
 ![Scout brief 2026-12-11 — real output](docs/screenshots/brief-2026-12-11.png)
 
